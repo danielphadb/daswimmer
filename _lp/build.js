@@ -10,7 +10,7 @@ const path = require('path');
 const R = path.join(__dirname, '..');
 const LOGO = fs.readFileSync(path.join(__dirname, 'logo-header.svg.txt'), 'utf8');
 const WORT = fs.readFileSync(path.join(__dirname, 'logo-wort.svg.txt'), 'utf8');
-const V = 'v=15';
+const V = 'v=21';
 const PF = '<svg class="pfeil" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8"/></svg>';
 const PFAB = '<svg class="pfeil pfeil--ab" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8"/></svg>';
 const OVAL = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8"/></svg>';
@@ -36,7 +36,7 @@ const ALLTAG = [['Buslinien 12A und 59A', 3], ['Hauptbahnhof', 6], ['U4-Station 
 const PUNKTE = [['Hauptbahnhof', 74.4, 73.8], ['Schloss Belvedere', 82, 53.7], ['Karlskirche', 65.2, 38.2], ['Raimund Theater', 10.1, 53.7], ['Haus des Meeres', 31.5, 40.1], ['Kunsthistorisches Museum', 47.3, 23.1], ['Hofburg', 52.3, 17.9], ['Burggarten', 55.8, 21.1], ['Staatsoper', 60.6, 25.6], ['Stadtpark', 81.1, 22.3]];
 
 function zeilen(arr) { return arr.map(z => `<span class="z"><span>${z}</span></span>`).join(''); }
-function nr(n) { return `<span class="nr">${String(n).padStart(2, '0')}</span>`; }
+function nr(n) { return ''; }
 function kopfteil(h2, p, extra) { return `<div class="kopfteil g"><h2 data-zeilen>${h2}</h2>${p ? `<p>${p}</p>` : ''}${extra || ''}</div>`; }
 function bild(src, alt, w, h) { return `<div class="bild-in"><img src="${src}" alt="${alt}" width="${w}" height="${h}" loading="lazy"></div>`; }
 
@@ -48,7 +48,7 @@ function kopf(aktiv, finderHier) {
   <a class="kopf__logo" href="/" aria-label="Das Wimmer, Startseite">${LOGO}${WORT}</a>
   <nav class="kopf__nav" aria-label="Hauptnavigation">${nav}</nav>
   <div class="kopf__rechts">
-    <a class="kopf__finder" href="${finderHier ? '#finder' : '/wohnungen#finder'}">Wohnungsfinder <small><span data-anzahl="alle"></span> frei</small></a>
+    <a class="kopf__finder" href="${finderHier ? '#finder' : '/wohnungen#finder'}">Wohnungsfinder <small><span data-anzahl="alle"></span> frei</small>${PF}</a>
     <button type="button" class="kopf__menue" aria-expanded="false" aria-controls="menue">Menü</button>
   </div>
 </div></header>
@@ -155,7 +155,7 @@ function distanzen(liste) {
 }
 function held(o) {
   const imgs = o.bilder.map((b, i) => `<img src="${b[0]}" alt="${b[1]}" width="2000" height="1333" data-nachweis="${b[2]}"${i === 0 ? ' class="an" fetchpriority="high"' : ' loading="lazy"'}>`).join('');
-  const punkte = o.bilder.length > 1 ? `<div class="held__punkte">${o.bilder.map((b, i) => `<button type="button" aria-label="Bild ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>` : '';
+  const punkte = o.bilder.length > 1 ? `<button type="button" class="held__zaehler" aria-label="Nächstes Bild"><span data-bild-nr>01</span><i><b></b></i><span>${String(o.bilder.length).padStart(2, '0')}</span></button>` : '';
   return `<section class="held" id="held">
   <div class="held__bild">${imgs}</div>
   <div class="held__schatten"></div>
@@ -210,6 +210,11 @@ function mixAus(v) {
     <div class="aus__kopf"><h3>${v === 'u' ? 'Wenn Sie saniert kaufen.' : 'Was verbaut wird.'}</h3><p>Laut Bau- und Ausstattungsbeschreibung schlüsselfertig, Stand 17.11.2026. Richtprodukte oder gleichwertig, maßgeblich ist der Kaufvertrag.</p>${v === 'u' ? `<a class="textlink" href="/saniert">Saniert ansehen ${PF}</a>` : ''}</div>
     ${AUS.map(([gruppe, eintraege], g) => `<div class="aus__spalte"><p class="aus__gruppe">${gruppe}</p>${eintraege.map(([k, p], i) => `<div class="auf"><button type="button" class="auf__k" aria-expanded="false"><span>${String(g * 5 + i + 1).padStart(2, '0')}</span><b>${k}</b><i class="plus" aria-hidden="true"></i></button><div class="auf__p"><div><p>${p}</p></div></div></div>`).join('')}</div>`).join('')}
   </div>
+`;
+}
+function stoerer(src, alt, w, h, nw) {
+  return `<section class="stoerer" data-stoerer><img src="${src}" alt="${alt}" width="${w}" height="${h}" loading="lazy"><span class="nachweis">${nw}</span></section>
+
 `;
 }
 function titel(h1, p) {
@@ -288,7 +293,7 @@ S.index = {
   <div class="held__schatten"></div>
   <span class="nachweis" id="held-nachweis">${RD}</span>
   <h1 class="held__marke"><span class="unsichtbar">Das Wimmer, Eigentumswohnungen in der Wimmergasse 20, 1050 Wien</span>${WORT}</h1>
-  <div class="held__punkte held__punkte--mitte"><button type="button" aria-label="Bild 1" aria-current="true"></button><button type="button" aria-label="Bild 2"></button><button type="button" aria-label="Bild 3"></button></div>
+  <button type="button" class="held__zaehler" aria-label="Nächstes Bild"><span data-bild-nr>01</span><i><b></b></i><span>03</span></button>
 </section>
 
 <section class="kapitel" id="konzept"><div class="wrap">
@@ -312,7 +317,7 @@ S.index = {
   </div>
 </div></section>
 
-<section class="kapitel"><div class="wrap">
+${stoerer(r('ecke-nacht'), 'Das Eckhaus am Abend, beleuchtet, Rendering', 2000, 1333, RD)}<section class="kapitel"><div class="wrap">
   <div class="g konzept-b">
     <div class="konzept-b__text"><h2 class="titel-b" data-zeilen>Bestand,<br>neu gedacht.</h2><p data-rv>Jugendstilfliesen, Stuck, Gusseisengeländer und historische Türen werden sorgfältig restauriert. Fassade, Stiegenhaus, Innenhof und Leitungen setzt der Bauträger instand, Position für Position dokumentiert.</p><a class="textlink" href="/das-projekt" data-rv>Zum Projekt ${PF}</a></div>
     <figure class="konzept-b__skizze" data-rv><img src="/assets/fassade-strassenansicht.webp" alt="Straßenansicht der Fassade mit neuem Dachgeschoss, Zeichnung Büro Buschina" width="1600" height="1534" loading="lazy"><figcaption>Straßenansicht, Büro Buschina, Stand 03/2026</figcaption></figure>
@@ -392,7 +397,7 @@ ${objekt(1, '')}
 
 ${finder(2, 'Finden Sie<br>Ihre Wohnung.', 'Wählen Sie ein Geschoss am Haus oder filtern Sie nach Zimmern. Jede Zeile zeigt Grundriss und beide Preise, ein Klick öffnet Plan, Ausstattung und Anfrage.', null, true)}
 
-<section class="abschnitt stein"><div class="wrap">
+${stoerer(r('ecke-blau'), 'Das Eckhaus zur blauen Stunde, Rendering', 2000, 1342, RD)}<section class="abschnitt stein"><div class="wrap">
   ${nr(3)}
   ${kopfteil('Was saniert<br>dazukommt.', 'Dieselbe Wohnung, zwei Ausgangslagen. Ziehen Sie über das Bild: links das Eckzimmer heute, rechts ein Symbolbild, wie es aussehen könnte.')}
   <div class="dazu g">
@@ -554,7 +559,7 @@ ${band(L.band, '#finder')}
 <a class="wechsel" href="${L.wechsel.href}">
   <img src="${L.wechsel.bild}" alt="${L.wechsel.alt}" width="1600" height="1200" loading="lazy">
   <div class="wechsel__schatten"></div>
-  <span class="nachweis" style="top:24px">${L.wechsel.nw}</span>
+  <span class="nachweis">${L.wechsel.nw}</span>
   <div class="wechsel__inhalt"><div class="wrap g">
     <h2>${L.wechsel.h2}</h2>
     <div class="wechsel__text"><p>${L.wechsel.p}</p><span class="preiszeile" data-ab="${L.wechsel.ab}"></span><span class="textlink">${L.wechsel.link} ${PF}</span></div>
@@ -570,7 +575,7 @@ const ALLG = [
   ['Fassade und Gebäudehülle', 'Instandsetzung schadhafter Fassadenflächen; Verblechungen, Gesimse, Fassadenprofile und Fensterverdachungen überarbeitet bzw. ergänzt; Wärmedämmung in vorgesehenen Bereichen hergestellt.'],
   ['Fenster, Türen und Zugänge', 'Holz-Aluminium-Fenster mit Dreifachverglasung in leerstehenden Wohnungen; Sanierung erhaltener Bestandsfenster und Stiegenhaustüren; Schacht- und Eingangstüren adaptiert; Eingangstor und Hoftor erneuert.'],
   ['Kanal und Entwässerung', 'Kanalleitungen im Hof- und Einfahrtsbereich samt Schächten, Regensinkkästen, Hofabläufen und Gullyvorbereitungen hergestellt bzw. angepasst; Innenhofentwässerung fachgerecht angeschlossen.'],
-  ['Innenhof', 'Gefälleausbildung zur Oberflächenentwässerung; neuer Bodenaufbau; Natursteinpflaster; Grünstreifen, Pflanzbereiche und erforderliche Abgrenzungen hergestellt bzw. adaptiert.'],
+  ['Innenhof, Aufzug und Loggien', 'Gefälleausbildung zur Oberflächenentwässerung; neuer Bodenaufbau; Natursteinpflaster; Grünstreifen, Pflanzbereiche und erforderliche Abgrenzungen hergestellt bzw. adaptiert. Neuer Personenaufzug im Innenhof, eine Erschließung, die das Haus bisher nicht hatte. Zubau von Loggien bei Top 5, 12, 19 und 26.'],
   ['Müllraum und Nebenflächen', 'Müllraum im Einfahrtsbereich baulich hergestellt: Bodenaufbau, Durchbrüche, Abmauerungen, Putz, Malerei, Brandschutztüre und Entlüftung über Bestand bzw. mechanisch.'],
   ['Stiegenhaus und Gänge', 'Putz-, Spachtel- und Malerarbeiten; Stuck-, Sockel- und Wandanschlüsse überarbeitet; neuer Bodenaufbau und Fliesenbeläge; Fußabstreifer; abgehängte Decken, Leitungsführung und Revisionsöffnungen hergestellt.'],
   ['Elektro und Beleuchtung', 'Elektroinstallation der Allgemeinbereiche erneuert bzw. adaptiert; Stiegenhaus- und Hofbeleuchtung samt Leitungsführungen hergestellt.']
@@ -621,18 +626,11 @@ S['das-projekt'] = {
   </div>
 </div></section>
 
-<section class="abschnitt"><div class="wrap">
+${stoerer(r('ecke-abend'), 'Das Eckhaus in der Abendsonne, Rendering', 2000, 1342, RD)}<section class="abschnitt"><div class="wrap">
   ${nr(3)}
   <div class="paar g">
     <figure class="paar__bild"><img src="/assets/fassade-strassenansicht.webp" alt="Straßenansicht der Fassade mit neuem Dachgeschoss, Planung Büro Buschina" width="1600" height="1534" loading="lazy" style="mix-blend-mode:multiply"><figcaption>Planung Büro Buschina, Stand 03/2026</figcaption></figure>
     <div class="paar__text" data-rv><h2>Die Fassade,<br>gezeichnet.</h2><p>Die Straßenansicht des Büros Buschina zeigt den Bestand mit dem neuen Dachgeschoss. Die Fassadengliederung wird mit Kordongesimsen, Pilastern und Verdachungen nach historischem Vorbild ausgeführt, die Fenster außen in RAL 9010 Reinweiß.</p><a class="textlink" href="/wohnungen#finder">Geschoss im Wohnungsfinder wählen ${PF}</a></div>
-  </div>
-</div></section>
-
-<section class="abschnitt abschnitt--eng"><div class="wrap">
-  <div class="paar paar--um g">
-    <figure class="paar__bild boden">${bild('/assets/lp/img/material/pflaster.jpg', 'Natursteinpflaster mit Grünstreifen, Materialbeispiel', 1120, 1400)}<figcaption>${MB}</figcaption></figure>
-    <div class="paar__text" data-rv><h2>Aufzug und<br>begrünter Hof.</h2><p>Ein neuer Personenaufzug im Innenhof, dazu Natursteinpflaster, Grünstreifen und Pflanzbereiche. Erschließung, die das Haus bisher nicht hatte.</p><dl class="fakt"><dt>Zubau</dt><dd>Loggien Top 5, 12, 19 und 26</dd><dt>Hof</dt><dd>Natursteinpflaster, Grünstreifen, Pflanzbereiche</dd></dl></div>
   </div>
 </div></section>
 
@@ -706,7 +704,7 @@ S.lage = {
   </div>
 </div></section>
 
-<section class="abschnitt dunkel"><div class="wrap">
+${stoerer(r('daecher'), 'Das Haus mit neuem Dachgeschoss in der Dachlandschaft von Margareten, Rendering', 2000, 1342, RD)}<section class="abschnitt dunkel"><div class="wrap">
   ${nr(2)}
   <div class="g" style="align-items:end;row-gap:40px">
     <div class="zahl" style="grid-column:1/7" data-rv><b>2030</b><span>soll die Verlängerung der U2 bis zum Matzleinsdorfer Platz in Betrieb gehen.</span></div>
@@ -762,7 +760,7 @@ S.bautraeger = {
   <p class="klein" style="margin-top:40px">Unternehmensgruppe VPH, Stand 2026, zusätzlich rund 4.160 m² in Projektentwicklung in Tschechien.</p>
 </div></section>
 
-<section class="abschnitt"><div class="wrap">
+${stoerer(r('ecke-tag'), 'Das Eckhaus Wimmergasse und Stolberggasse, Rendering', 2000, 1333, RD)}<section class="abschnitt"><div class="wrap">
   ${nr(2)}
   ${kopfteil('Dachgeschosse sind<br>bekanntes Terrain.', 'Eine Auswahl aus dem Portfolio der Unternehmensgruppe in Wien und Tschechien.')}
   <div class="liste" data-rv>${[['Märzstraße 135', 'Dachgeschossausbau', '1.000 m²'], ['Schönbrunner Straße 219', 'Dachgeschossausbau', '1.700 m²'], ['Wallrißstraße 10', 'Neubau', '380 m²'], ['Veslarska 207', 'Neubau', '760 m²']].map(([a, b, c]) => `<div class="liste__z"><b>${a}</b><span>${b}</span><em>${c}</em></div>`).join('')}</div>
@@ -799,8 +797,9 @@ S.rechtliches = {
 
 let fehler = 0;
 for (const [slug, o] of Object.entries(S)) {
-  const html = seite(slug, o);
+  const html = seite(slug, o).replace(/\.((?:<\/span>)*)(<\/h[1-3]>)/g, '$1$2');
   if (/[–—·]/.test(html)) { console.error('Gedankenstrich oder Trennpunkt in ' + slug); fehler++; }
+  if (/\.((?:<\/span>)*)<\/h[1-3]>/.test(html)) { console.error('Titel mit Schlusspunkt in ' + slug); fehler++; }
   if (/\/assets\/stage\//.test(html)) { console.error('Bild aus stage/ (Herkunft unklar) in ' + slug); fehler++; }
   fs.writeFileSync(path.join(R, slug + '.html'), html);
   console.log(slug + '.html', html.length);
