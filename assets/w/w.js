@@ -14,7 +14,7 @@
   var EBENEN = ['EG', '1. OG', '2. OG', '3. OG'];
   var LEIST = {
     s: { text: 'Schlüsselfertig nach Bau- und Ausstattungsbeschreibung.', liste: ['Fischgrätparkett in Eiche', 'Bad mit bodengleicher Dusche', 'Kassettentüren im Alt-Wiener Stil', 'Eigene Gas-Brennwerttherme'], href: '/saniert' },
-    u: { text: 'Übernahme im Bestand, den Ausbau planen Sie selbst.', liste: ['Fenster und Eingangstür bereits erneuert', 'Leitungen bis zur Wohnungstür', 'Gasanschluss und freie Kamine', 'Boden, Bad und Küche nach Ihren Plänen'], href: '/unsaniert' }
+    u: { text: 'Übernahme im Bestand, den Ausbau planen Sie selbst.', liste: ['FENSTER', 'Leitungen bis zur Wohnungstür', 'Gasanschluss und freie Kamine', 'Boden, Bad und Küche nach Ihren Plänen'], href: '/unsaniert' }
   };
   var q = new URLSearchParams(location.search);
 
@@ -190,8 +190,8 @@
           '<button type="button" data-z="u" aria-pressed="' + (z === 'u') + '"' + (e.u == null ? ' disabled' : '') + '>Unsaniert</button>' +
         '</div>' +
         '<div><div class="zustand__preis">' + (frei(e) ? preis(e[z]) : 'Reserviert') + '</div><p class="zustand__text">' + L.text + '</p>' +
-          '<ul class="zustand__liste">' + L.liste.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
-          (location.pathname !== L.href ? '<p class="zustand__mehr"><a href="' + L.href + '">Mehr zu ' + NAME[z] + '</a></p>' : '') + '</div>' +
+          '<ul class="zustand__liste">' + L.liste.map(function (x) { if (x === 'FENSTER') x = e.fensterTuer ? 'Fenster und Eingangstür bereits erneuert' : 'Fenster und Eingangstür: Stand laut Bauträger [prüfen]'; return '<li>' + pr(x) + '</li>'; }).join('') + '</ul>' +
+          (location.pathname.replace(/-v2$/, '') !== L.href ? '<p class="zustand__mehr"><a href="' + L.href + (/-v2$/.test(location.pathname) ? '-v2' : '') + '">Mehr zu ' + NAME[z] + '</a></p>' : '') + '</div>' +
         '<dl class="fakt"><dt>Nutzfläche</dt><dd>' + qm(e.nfl) + '</dd><dt>Zimmer</dt><dd>' + e.zimmer + '</dd><dt>Geschoss</dt><dd>' + e.ebene + '</dd><dt>Ausrichtung</dt><dd>' + e.richtung + '</dd><dt>Seite</dt><dd>' + e.lage + '</dd>' +
         (e.frei.length ? '<dt>Freifläche</dt><dd>' + e.frei.map(function (f) { return f[0] + ' ' + qm(f[1]); }).join(', ') + '</dd>' : '') + '</dl>' +
         (hin.length ? '<p class="hinweis">' + pr(hin.join(' ')) + '</p>' : '') +
@@ -419,12 +419,17 @@
 
   /* Menue */
   var menue = $('#menue'), mk = $('.kopf__menue');
-  if (menue && mk) mk.addEventListener('click', function () {
-    var auf = !menue.classList.contains('offen');
+  function menueSetzen(auf) {
     menue.classList.toggle('offen', auf); root.classList.toggle('menue-offen', auf);
-    mk.textContent = auf ? 'Schließen' : 'Menü'; mk.setAttribute('aria-expanded', String(auf));
+    mk.innerHTML = auf ? 'Schließen <svg class="kopf__x" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>' : 'Menü';
+    mk.setAttribute('aria-expanded', String(auf));
     document.body.style.overflow = auf ? 'hidden' : '';
-  });
+  }
+  if (menue && mk) {
+    mk.addEventListener('click', function () { menueSetzen(!menue.classList.contains('offen')); });
+    $$('a', menue).forEach(function (l) { l.addEventListener('click', function () { menueSetzen(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menue.classList.contains('offen')) { menueSetzen(false); mk.focus(); } });
+  }
 
   /* Scroll: Kopf, Aufstieg, Aussage, Dock */
   var kopf = $('.kopf'), held = $('.held'), dock = $('#dock'), finder = $('#finder'), letztY = 0;
@@ -535,6 +540,29 @@
     });
   }
   if (stoerer.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) { window.addEventListener('scroll', function () { requestAnimationFrame(stoererLauf); }, { passive: true }); stoererLauf(); }
+
+  /* Bild-Reihe: Pfeile blaettern um ein Bild, Zaehler folgt dem Scrollen */
+  $$('[data-reihe]').forEach(function (r) {
+    var spur = $('.bildreihe__spur', r), fig = $$('.bildreihe__f', r), nr = $('[data-reihe-nr]', r), zur = $('[data-reihe-zurueck]', r), vor = $('[data-reihe-vor]', r);
+    function aktuell() {
+      var l = spur.scrollLeft, best = 0, d = 1e9;
+      fig.forEach(function (f, i) { var x = Math.abs(f.offsetLeft - spur.offsetLeft - l); if (x < d) { d = x; best = i; } });
+      return best;
+    }
+    function stand() {
+      var i = aktuell(), ende = spur.scrollLeft + spur.clientWidth >= spur.scrollWidth - 4;
+      if (ende) i = fig.length - 1;
+      nr.textContent = String(i + 1).padStart(2, '0');
+      zur.disabled = spur.scrollLeft <= 4; vor.disabled = ende;
+    }
+    var ziel = 0, ruhe;
+    function gehe(s) { ziel = Math.max(0, Math.min(fig.length - 1, ziel + s)); spur.scrollTo({ left: fig[ziel].offsetLeft - spur.offsetLeft, behavior: 'smooth' }); }
+    zur.addEventListener('click', function () { gehe(-1); });
+    vor.addEventListener('click', function () { gehe(1); });
+    spur.addEventListener('scroll', function () { requestAnimationFrame(stand); clearTimeout(ruhe); ruhe = setTimeout(function () { ziel = aktuell(); }, 160); }, { passive: true });
+    spur.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); gehe(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); gehe(-1); } });
+    window.addEventListener('resize', stand); stand();
+  });
 
   /* Einblenden */
   var ziele = $$('[data-rv],[data-zeilen],.bild-in');

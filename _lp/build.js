@@ -10,7 +10,7 @@ const path = require('path');
 const R = path.join(__dirname, '..');
 const LOGO = fs.readFileSync(path.join(__dirname, 'logo-header.svg.txt'), 'utf8');
 const WORT = fs.readFileSync(path.join(__dirname, 'logo-wort.svg.txt'), 'utf8');
-const V = 'v=21';
+const V = 'v=32';
 const PF = '<svg class="pfeil" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8"/></svg>';
 const PFAB = '<svg class="pfeil pfeil--ab" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8"/></svg>';
 const OVAL = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8"/></svg>';
@@ -59,7 +59,7 @@ function fuss() {
   <div class="fuss__oben g">
     <p class="fuss__kontakt">Das Wimmer<br>Wimmergasse 20, 1050 Wien<br>${KONTAKT}</p>
     <nav class="fuss__nav" aria-label="Fußnavigation"><a href="/wohnungen">Alle Wohnungen</a><a href="/saniert">Saniert</a><a href="/unsaniert">Unsaniert</a><a href="/lage">Lage</a><a href="/das-projekt">Das Projekt</a><a href="/bautraeger">Bauträger</a></nav>
-    <p class="fuss__bt"><b>W20-Development GmbH</b>Ein Unternehmen der Venture Property Holding<br>Markgraf-Rüdiger-Straße 25/26, 1150 Wien</p>
+    <p class="fuss__bt"><a class="fuss__vph" href="/bautraeger"><img src="/assets/logo-vph.webp" alt="Ein Projekt der Venture Property Holding" width="1200" height="379" loading="lazy"></a><b>W20-Development GmbH</b>Ein Unternehmen der Venture Property Holding<br>Markgraf-Rüdiger-Straße 25/26, 1150 Wien</p>
   </div>
   <div class="fuss__wort" aria-hidden="true">${WORT}</div>
   <div class="fuss__unten">
@@ -105,7 +105,7 @@ function haus() {
 }
 function tueren(aktuell) {
   const T = {
-    u: { href: '/unsaniert', img: '/assets/lp/img/bestand-ecke.jpg', alt: 'Eckzimmer mit vier Fenstern im Ist-Zustand', nw: 'Foto, Ist-Zustand', h: 'Unsaniert', p: 'Im Bestand übernehmen und selbst gestalten. Fenster und Eingangstür sind bereits erneuert, die Leitungen liegen bis zur Wohnungstür.' },
+    u: { href: '/unsaniert', img: '/assets/lp/img/bestand-ecke.jpg', alt: 'Eckzimmer mit vier Fenstern im Ist-Zustand', nw: 'Foto, Ist-Zustand', h: 'Unsaniert', p: 'Im Bestand übernehmen und selbst gestalten. Die Leitungen liegen bis zur Wohnungstür, in vielen Wohnungen sind Fenster und Eingangstür bereits erneuert.' },
     s: { href: '/saniert', img: '/assets/lp/img/vis-ecke-klassik.jpg', alt: 'Dasselbe Eckzimmer saniert und eingerichtet, Visualisierung', nw: 'Symbolbild, Visualisierung', h: 'Saniert', p: 'Schlüsselfertig einziehen: Fischgrätparkett in Eiche, Bad mit bodengleicher Dusche, Kassettentüren im Alt-Wiener Stil, eigene Therme.' }
   };
   return `<div class="tueren">${['u', 's'].map(v => {
@@ -171,7 +171,7 @@ const AUS = [
     ['Boden', 'Fischgrätparkett in Eiche mit Phase, natur, astfrei, gebürstet und geölt, vollflächig verklebt. Auch in Vorraum, Gang und Küche, sofern der Verkaufsplan dort keinen keramischen Belag vorsieht. Sockelleisten in Eiche, weiß geölt.'],
     ['Innentüren', 'Weiße Kassettentüren in Alt-Wiener Ausführung, Drücker in Messing matt.'],
     ['Wände und Decken', 'Gespachtelt und in Reinweiß oder Verkehrsweiß gestrichen. Deckenleisten und Deckenrosetten auf Wunsch gegen Aufpreis.'],
-    ['Fenster und Eingangstür', 'Holz-Aluminium-Fenster mit Dreifachverglasung und die Wohnungseingangstür sind bereits erneuert und bleiben.'],
+    ['Fenster und Eingangstür', 'Holz-Aluminium-Fenster mit Dreifachverglasung und neue Wohnungseingangstür, in vielen Wohnungen bereits eingebaut. Den Stand je Wohnung zeigt der Wohnungsfinder.'],
     ['Küche', 'Anschlüsse für Kochfeld, Backrohr, Geschirrspüler, Kühlschrank und Dunstabzug. Die Einbauküche selbst ist nicht enthalten.']
   ]],
   ['Bad und Technik', [
@@ -184,9 +184,9 @@ const AUS = [
 ];
 function objekt(n, v) {
   const intro = v === 'u'
-    ? 'Ein Gründerzeit-Eckhaus von 1880 in Margareten, die Allgemeinteile umfassend revitalisiert. Fenster und Eingangstür Ihrer Wohnung sind bereits erneuert, die Leitungen liegen bis zur Wohnungstür. Den Rest planen Sie.'
-    : 'Ein Gründerzeit-Eckhaus von 1880 in Margareten, die Allgemeinteile umfassend revitalisiert. Jede leerstehende Wohnung gibt es schlüsselfertig saniert oder im Bestand.';
-  const zahlen = [['1880', '', 'Gebaut, Ecke Wimmergasse und Stolberggasse'], ['3', 'm', 'Raumhöhe, rund'], ['19', '', 'Altbau-Wohnungen im Haus'], ['', '', 'Wohnungen verfügbar, saniert oder unsaniert', 'anzahl'], ['713', 'm²', 'Dachgeschoss, ca., bewilligte gewichtete Nutzfläche'], ['3', 'fach', 'verglaste Holz-Aluminium-Fenster, bereits eingebaut']];
+    ? 'Ein Gründerzeit-Eckhaus von 1880 in Margareten, die Allgemeinteile umfassend revitalisiert. Die Leitungen liegen bis zur Wohnungstür, in vielen Wohnungen sind Fenster und Eingangstür bereits erneuert. Den Rest planen Sie.'
+    : 'Ein Gründerzeit-Eckhaus von 1880 in Margareten, die Allgemeinteile umfassend revitalisiert. Jede leerstehende Wohnung gibt es schlüsselfertig saniert oder im Bestand, die Musterwohnung Top 17 nur saniert.';
+  const zahlen = [['1880', '', 'Gebaut, Ecke Wimmergasse und Stolberggasse'], ['3', 'm', 'Raumhöhe, rund'], ['19', '', 'Altbau-Wohnungen im Haus'], ['', '', 'Wohnungen verfügbar, saniert oder unsaniert', 'anzahl'], ['713', 'm²', 'Dachgeschoss, ca., bewilligte gewichtete Nutzfläche'], ['3', 'fach', 'verglaste Holz-Aluminium-Fenster, in vielen Wohnungen bereits eingebaut']];
   const z = zahlen.map(([w, e, l, sp]) => `<div class="kz"><b>${sp ? '<span data-anzahl="alle"></span>' : `<span data-count="${w}">${w}</span>`}${e ? `<small>${e}</small>` : ''}</b><span>${l}</span></div>`).join('');
   return `<section class="abschnitt"><div class="wrap">
   ${nr(n)}
@@ -200,7 +200,7 @@ function mixAus(v) {
   return `  <div class="mix" data-mix>
     <figure class="mix__f" style="left:0;top:8%;width:26%;aspect-ratio:3/4" data-speed=".6"><img src="/assets/lp/img/material/parkett.jpg" alt="Fischgrätparkett in Eiche, Materialbeispiel" loading="lazy"><figcaption>Fischgrät, Materialbeispiel</figcaption></figure>
     <figure class="mix__f" style="left:30%;top:0;width:20%;aspect-ratio:1/1" data-speed="1.4"><img src="/assets/lp/img/material/tuer-ausschnitt.jpg" alt="Weiße Kassettentür, Ausschnitt, Materialbeispiel" loading="lazy"><figcaption>Kassettentür, Materialbeispiel</figcaption></figure>
-    <figure class="mix__f" style="right:0;top:4%;width:30%;aspect-ratio:4/3" data-speed=".9"><img src="/assets/lp/img/haus-eingang.jpg" alt="Hausflur mit historischen Bodenfliesen und Kugelleuchten" loading="lazy"><figcaption>Hausflur, Foto</figcaption></figure>
+    <figure class="mix__f" style="right:0;top:4%;width:30%;aspect-ratio:4/3" data-speed=".9"><img src="/assets/lp/img/haus-eingang.jpg" alt="Hausflur mit Fliesenboden und Kugelleuchten, Foto Dezember 2026" loading="lazy"><figcaption>Hausflur, Foto</figcaption></figure>
     <figure class="mix__f" style="left:12%;bottom:0;width:22%;aspect-ratio:4/5" data-speed="1.2"><img src="/assets/lp/img/haustor-frontal.jpg" alt="Weißes Haustor, Ansicht auf Basis eines Fotos" loading="lazy"><figcaption>Haustor, Ansicht nach Foto</figcaption></figure>
     <figure class="mix__f" style="right:18%;bottom:6%;width:24%;aspect-ratio:1/1" data-speed=".7"><img src="/assets/lp/img/material/bad.jpg" alt="Bad in Feinsteinzeug, Materialbeispiel" loading="lazy"><figcaption>Bad, Materialbeispiel</figcaption></figure>
     <div class="mix__linie" style="right:8%;top:36%;width:18%" data-speed="1.6" aria-hidden="true"></div>
@@ -212,6 +212,83 @@ function mixAus(v) {
   </div>
 `;
 }
+function reihe(kopf, text, bilder, hoch) {
+  const n = String(bilder.length).padStart(2, '0');
+  return `<div class="bildreihe${hoch ? ' bildreihe--hoch' : ''}" data-reihe>
+    <div class="bildreihe__kopf"><div><h3 data-zeilen>${kopf}</h3>${text ? `<p data-rv>${text}</p>` : ''}</div>
+      <div class="bildreihe__nav"><button type="button" class="bildreihe__btn" data-reihe-zurueck aria-label="Vorheriges Bild"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button><span class="bildreihe__zahl"><span data-reihe-nr>01</span> / ${n}</span><button type="button" class="bildreihe__btn" data-reihe-vor aria-label="Nächstes Bild"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div></div>
+    <div class="bildreihe__spur" tabindex="0" aria-label="Bilder, seitlich blättern">${bilder.map(b => `<figure class="bildreihe__f" style="aspect-ratio:${b.w}/${b.h}"><img src="${b.src}" alt="${b.alt}" width="${b.w}" height="${b.h}" loading="lazy"><figcaption><b>${b.t}</b>${b.nw}</figcaption></figure>`).join('')}</div>
+  </div>`;
+}
+const UMGEBUNG = [
+ {
+  "src": "/assets/lp/img/umgebung/naschmarkt.jpg",
+  "w": 1189,
+  "h": 793,
+  "t": "Naschmarkt",
+  "alt": "Marktstände am Naschmarkt, Foto C.Stadler/Bwag, CC BY-SA 4.0",
+  "nw": "Foto: C.Stadler/Bwag, CC BY-SA 4.0, zugeschnitten, Wikimedia Commons",
+  "datei": "Wien_-_Naschmarkt.JPG",
+  "autor": "C.Stadler/Bwag",
+  "lizenz": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+ },
+ {
+  "src": "/assets/lp/img/umgebung/bacherpark.jpg",
+  "w": 1280,
+  "h": 720,
+  "t": "Bacherpark",
+  "alt": "Wege und Beete im Bacherpark, Foto Gugerell, CC0",
+  "nw": "Foto: Gugerell, CC0, Wikimedia Commons",
+  "datei": "Wien_05_Bacherpark_d.jpg",
+  "autor": "Gugerell",
+  "lizenz": "CC0",
+  "lurl": "https://creativecommons.org/publicdomain/zero/1.0/deed.de"
+ },
+ {
+  "src": "/assets/lp/img/umgebung/wientalterrasse.jpg",
+  "w": 1280,
+  "h": 859,
+  "t": "Wientalterrasse",
+  "alt": "Wientalterrasse über dem Wienfluss bei der Pilgramgasse, Foto Herzi Pinki, CC BY-SA 4.0",
+  "nw": "Foto: Herzi Pinki, CC BY-SA 4.0, Wikimedia Commons",
+  "datei": "Wientalterrasse,_Pilgramgasse.jpg",
+  "autor": "Herzi Pinki",
+  "lizenz": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+ },
+ {
+  "src": "/assets/lp/img/umgebung/mariahilfer-strasse.jpg",
+  "w": 1280,
+  "h": 853,
+  "t": "Mariahilfer Straße",
+  "alt": "Fußgängerzone Mariahilfer Straße, Foto Daniel-tbs, CC BY-SA 4.0",
+  "nw": "Foto: Daniel-tbs, CC BY-SA 4.0, Wikimedia Commons",
+  "datei": "Fußgängerzone_Mariahilfer_Straße_nach_Umbau_1.JPG",
+  "autor": "Daniel-tbs",
+  "lizenz": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+ },
+ {
+  "src": "/assets/lp/img/umgebung/margaretenplatz.jpg",
+  "w": 1280,
+  "h": 960,
+  "t": "Margaretenplatz",
+  "alt": "Häuserzeile am Margaretenplatz, Foto Skunk, CC BY-SA 4.0",
+  "nw": "Foto: Skunk, CC BY-SA 4.0, Wikimedia Commons",
+  "datei": "Margaretenplatz_3,_Vienna.jpg",
+  "autor": "Skunk",
+  "lizenz": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+ }
+];
+const MATERIAL_REIHE = [
+  { src: '/assets/lp/img/material/parkett.jpg', alt: 'Fischgrätparkett in Eiche, Materialbeispiel', w: 1120, h: 1400, t: 'Fischgrät in Eiche', nw: 'Materialbeispiel' },
+  { src: '/assets/lp/img/material/tuer-ausschnitt.jpg', alt: 'Weiße Kassettentür, Ausschnitt, Materialbeispiel', w: 650, h: 720, t: 'Kassettentür', nw: 'Materialbeispiel' },
+  { src: '/assets/lp/img/haus-eingang.jpg', alt: 'Hausflur mit Fliesenboden und Kugelleuchten, Foto Dezember 2026', w: 1400, h: 1050, t: 'Hausflur', nw: 'Foto aus dem Haus, Dezember 2026' },
+  { src: '/assets/lp/img/haustor-frontal.jpg', alt: 'Haustor der Wimmergasse 20, Ansicht auf Basis eines Fotos', w: 1120, h: 1400, t: 'Haustor', nw: 'Ansicht auf Basis eines Fotos' },
+  { src: '/assets/lp/img/material/bad.jpg', alt: 'Bad in Feinsteinzeug, Materialbeispiel', w: 1120, h: 1400, t: 'Bad in Feinsteinzeug', nw: 'Materialbeispiel' }
+];
 function stoerer(src, alt, w, h, nw) {
   return `<section class="stoerer" data-stoerer><img src="${src}" alt="${alt}" width="${w}" height="${h}" loading="lazy"><span class="nachweis">${nw}</span></section>
 
@@ -252,7 +329,7 @@ function seite(slug, o) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${o.title}</title>
 <meta name="description" content="${o.desc}">
-<link rel="canonical" href="${url}">
+<link rel="canonical" href="${url}">${o.robots ? `\n<meta name="robots" content="${o.robots}">` : ''}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${o.title}">
 <meta property="og:description" content="${o.desc}">
@@ -299,11 +376,11 @@ S.index = {
 <section class="kapitel" id="konzept"><div class="wrap">
   <div class="aussage-b g">
     <span class="aussage-b__form" aria-hidden="true">${LOGO}</span>
-    <p data-rv>An der Ecke Wimmergasse und Stolberggasse steht seit 1880 ein Haus, das seine Zeit gut getragen hat. Jetzt wird es <a href="/das-projekt#massnahmen">sorgfältig instand gesetzt</a>. Jede leerstehende Wohnung gibt es <a href="#wohnungen">saniert oder unsaniert</a>, und über dem Bestand entsteht Platz für <a href="/wohnungen#dachgeschoss">ein neues Dachgeschoss</a>.</p>
+    <p data-rv>An der Ecke Wimmergasse und Stolberggasse steht seit 1880 ein Haus, das seine Zeit gut getragen hat. Jetzt wird es <a href="/das-projekt#massnahmen">sorgfältig instand gesetzt</a>. Fast jede leerstehende Wohnung gibt es <a href="#wohnungen">saniert oder unsaniert</a>, und über dem Bestand entsteht Platz für <a href="/wohnungen#dachgeschoss">ein neues Dachgeschoss</a>.</p>
   </div>
   <div class="bildpaar g">
     <figure class="bildpaar__gross">${bild(r('erdgeschoss'), 'Das Haus auf Straßenniveau, Rendering', 2000, 1333)}<figcaption>${RD}</figcaption></figure>
-    <figure class="bildpaar__klein">${bild('/assets/lp/img/haustor-frontal.jpg', 'Weißes Haustor der Wimmergasse 20, Ansicht auf Basis eines Fotos', 1120, 1400)}<figcaption>Haustor, Ansicht auf Basis eines Fotos</figcaption><p class="bildpaar__marke">Verkaufsstart<br>11/2026</p></figure>
+    <figure class="bildpaar__klein">${bild('/assets/lp/img/haustor-frontal.jpg', 'Weißes Haustor der Wimmergasse 20, Ansicht auf Basis eines Fotos', 1120, 1400)}<figcaption>Haustor, Ansicht auf Basis eines Fotos</figcaption><p class="bildpaar__marke">Verkaufsstart<br>12/2026</p></figure>
   </div>
 </div></section>
 
@@ -311,7 +388,7 @@ S.index = {
   <h2 class="titel-b" data-zeilen>Das Wimmer im Überblick.</h2>
   <div class="ueberblick g">
     ${[[r('ecke-tag'), 'Das Eckhaus, Rendering', 'Haus', ['Gründerzeit-Eckhaus von 1880', 'Ecke Wimmergasse und Stolberggasse', 'Allgemeinteile umfassend revitalisiert', 'Neuer Personenaufzug im Innenhof']],
-       ['/assets/lp/img/vis-ecke-klassik.jpg', 'Eckzimmer eingerichtet, Symbolbild', 'Wohnungen', ['19 Altbau-Wohnungen, ca. 23 bis 77 m²', 'Saniert oder unsaniert, zwei Preise', 'Raumhöhe rund 3 m', 'Fenster und Eingangstür bereits erneuert']],
+       ['/assets/lp/img/vis-ecke-klassik.jpg', 'Eckzimmer eingerichtet, Symbolbild', 'Wohnungen', ['19 Altbau-Wohnungen, ca. 23 bis 77 m²', 'Saniert oder unsaniert, zwei Preise', 'Raumhöhe rund 3 m', 'Leitungen bis zur Wohnungstür erneuert']],
        [r('dach-neu'), 'Das neue Dachgeschoss, Rendering', 'Dachgeschoss', ['Drei baubewilligte Ebenen', 'Ca. 713 m² bewilligte gewichtete Nutzfläche', 'Als Gesamtprojekt, auf Anfrage']],
        [r('gasse'), 'Die Gasse am Haus, Rendering', 'Lage', ['Margareten, 1050 Wien', 'Buslinien 12A und 59A, 3 Min', 'Künftige U2-Station in wenigen Gehminuten', 'Naschmarkt, 10 Min']]].map(([src, alt, t, li]) => `<div class="ueberblick__el" data-rv>${bild(src, alt, 2000, 1333)}<h3>${t}</h3><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}
   </div>
@@ -319,7 +396,7 @@ S.index = {
 
 ${stoerer(r('ecke-nacht'), 'Das Eckhaus am Abend, beleuchtet, Rendering', 2000, 1333, RD)}<section class="kapitel"><div class="wrap">
   <div class="g konzept-b">
-    <div class="konzept-b__text"><h2 class="titel-b" data-zeilen>Bestand,<br>neu gedacht.</h2><p data-rv>Jugendstilfliesen, Stuck, Gusseisengeländer und historische Türen werden sorgfältig restauriert. Fassade, Stiegenhaus, Innenhof und Leitungen setzt der Bauträger instand, Position für Position dokumentiert.</p><a class="textlink" href="/das-projekt" data-rv>Zum Projekt ${PF}</a></div>
+    <div class="konzept-b__text"><h2 class="titel-b" data-zeilen>Bestand,<br>neu gedacht.</h2><p data-rv>Stuck, Gusseisengeländer und historische Türen werden sorgfältig aufgearbeitet, die Gänge erhalten neue Fliesen im Jugendstil. Fassade, Stiegenhaus, Innenhof und Leitungen setzt der Bauträger instand, Position für Position dokumentiert.</p><a class="textlink" href="/das-projekt" data-rv>Zum Projekt ${PF}</a></div>
     <figure class="konzept-b__skizze" data-rv><img src="/assets/fassade-strassenansicht.webp" alt="Straßenansicht der Fassade mit neuem Dachgeschoss, Zeichnung Büro Buschina" width="1600" height="1534" loading="lazy"><figcaption>Straßenansicht, Büro Buschina, Stand 03/2026</figcaption></figure>
   </div>
 </div></section>
@@ -373,7 +450,7 @@ ${stoerer(r('ecke-nacht'), 'Das Eckhaus am Abend, beleuchtet, Rendering', 2000, 
     <ol class="meilen" data-rv>
       <li><b>1880</b>Errichtet, Gründerzeit-Eckhaus</li>
       <li><b>2026</b>Instandsetzung der Allgemeinteile</li>
-      <li><b>11/2026</b>Verkaufsstart, saniert oder unsaniert</li>
+      <li><b>12/2026</b>Verkaufsstart, saniert oder unsaniert</li>
       <li class="heute"><b>Heute</b>In Umsetzung: Kellerabteile, Kinderwagen- und Fahrradraum, Bodenplatte im Keller</li>
       <li class="spaeter"><b>Danach</b>Dachgeschoss, drei baubewilligte Ebenen</li>
     </ol>
@@ -384,12 +461,22 @@ ${stoerer(r('ecke-nacht'), 'Das Eckhaus am Abend, beleuchtet, Rendering', 2000, 
 };
 
 /* Wohnungen */
+{
+  const voll = mixAus('s');
+  const mix = voll.slice(voll.indexOf('  <div class="mix" data-mix>'), voll.indexOf('  <div class="aus" data-rv>'));
+  if (!S.index.body.includes(mix)) throw new Error('Collage in der Startseite nicht gefunden');
+  S['startseite-v2'] = Object.assign({}, S.index, {
+    title: 'Startseite Variante 2 (Material als Slider) | Das Wimmer, 1050 Wien',
+    robots: 'noindex, nofollow', v2: true,
+    body: S.index.body.split(mix).join('  ' + reihe('Eiche, Feinsteinzeug,<br>Messing und Weiß.', 'Materialien laut Bau- und Ausstattungsbeschreibung, als Materialbeispiel gezeigt.', MATERIAL_REIHE) + '\n')
+  });
+}
 S.wohnungen = {
   title: 'Wohnungen: Altbau saniert oder unsaniert | Das Wimmer, 1050 Wien',
   desc: 'Wohnungsfinder Das Wimmer: Altbauwohnungen von ca. 23 bis 77 m² saniert oder unsaniert, mit Grundriss und Preis je Wohnung, vermietete Einheiten für Anleger und das Dachgeschoss als Gesamtprojekt.',
   og: '/assets/lp/img/vis-ecke-klassik.jpg', aktiv: '/wohnungen', finder: true,
   seite: { vermietet: true },
-  body: `${titel('Vom Altbau-Original<br>bis zum Dach über Wien.', '19 Altbau-Wohnungen, ca. 23 bis 77 m², dazu Atelier und Geschäftslokal. Jede leerstehende Wohnung gibt es saniert oder unsaniert, mit zwei Preisen. Darüber das Dachgeschoss, drei Ebenen, ein Projekt.')}
+  body: `${titel('Vom Altbau-Original<br>bis zum Dach über Wien.', '19 Altbau-Wohnungen, ca. 23 bis 77 m², dazu Atelier und Geschäftslokal. Jede leerstehende Wohnung gibt es saniert oder unsaniert, mit zwei Preisen, die Musterwohnung Top 17 nur saniert. Darüber das Dachgeschoss, drei Ebenen, ein Projekt.')}
 
 ${objekt(1, '')}
 
@@ -411,7 +498,7 @@ ${stoerer(r('ecke-blau'), 'Das Eckhaus zur blauen Stunde, Rendering', 2000, 1342
       <div class="dazu__wege"><a class="textlink" href="/unsaniert">Unsaniert <span data-ab="u"></span> ${PF}</a><a class="textlink" href="/saniert">Saniert <span data-ab="s"></span> ${PF}</a></div>
     </div>
     <div class="dazu__liste" data-rv>
-      <p class="dazu__basis">In beiden Varianten bereits erneuert: Holz-Aluminium-Fenster mit Dreifachverglasung, die Wohnungseingangstür und die Leitungen bis zur Wohnungstür. Unsaniert planen Sie alles Weitere selbst, saniert kommt hinzu:</p>
+      <p class="dazu__basis">In beiden Varianten: Leitungen bis zur Wohnungstür, in vielen Wohnungen bereits neue Holz-Aluminium-Fenster mit Dreifachverglasung und Wohnungseingangstür, Stand je Wohnung im Wohnungsfinder. Unsaniert planen Sie alles Weitere selbst, saniert kommt hinzu:</p>
       <div class="dazu__el"><span>01</span><div><small>Boden</small><b>Fischgrät in Eiche</b><p>Natur, astfrei, mit Phase, gebürstet und geölt. Auch in Vorraum, Gang und Küche, sofern der Verkaufsplan dort keinen keramischen Belag vorsieht.</p></div></div>
       <div class="dazu__el"><span>02</span><div><small>Bad</small><b>Feinsteinzeug und bodengleiche Dusche</b><p>Helle Zementoptik in Elfenbein, im Duschbereich raumhoch. Glasabtrennung, Wand-WC, Handtuchheizkörper, Badewanne sofern im Verkaufsplan vorgesehen.</p></div></div>
       <div class="dazu__el"><span>03</span><div><small>Innentüren</small><b>Kassettentüren im Alt-Wiener Stil</b><p>Weiß, Drücker in Messing matt.</p></div></div>
@@ -455,7 +542,7 @@ const LP = {
     akk: [
       ['Fischgrätparkett in Eiche', 'Eiche im Fischgrät mit Phase, natur, astfrei, gebürstet und geölt, vollflächig verklebt. Auch in Vorraum, Gang und Küche, sofern der Verkaufsplan dort keinen keramischen Belag vorsieht. Sockelleisten in Eiche, weiß geölt.'],
       ['Bad mit bodengleicher Dusche', 'Großformatiges Feinsteinzeug in heller Zementoptik (Elfenbein), im Duschbereich raumhoch verfliest. Bodengleiche Dusche mit Linienentwässerung und Glasabtrennung, Badewanne sofern im Verkaufsplan vorgesehen. Wand-WC spülrandlos, Handtuchheizkörper, Armaturen in Chrom.'],
-      ['Kassettentüren im Alt-Wiener Stil', 'Weiße Innentüren in Alt-Wiener Ausführung, Drücker in Messing matt. Fenster und Wohnungseingangstür sind bereits erneuert und bleiben.'],
+      ['Kassettentüren im Alt-Wiener Stil', 'Weiße Innentüren in Alt-Wiener Ausführung, Drücker in Messing matt.'],
       ['Eigene Therme, Radiatoren', 'Gas-Brennwert-Kombitherme in der Wohnung für Heizung und Warmwasser, vorbehaltlich behördlicher und haustechnischer Genehmigung. Weiße Plattenheizkörper, zentrales Raumthermostat mit Bedienung über das Smartphone.'],
       ['Elektro, Licht und Sicherheit', 'Erneuerte Elektroinstallation, soweit möglich unter Putz. Schalterprogramm Gira E2 in Reinweiß, Video-Innensprechstelle mit Türöffner, soweit mit dem bestehenden Gebäudesystem kompatibel, Rauchwarnmelder mit Langzeitbatterie.'],
       ['Küche', 'Alle Anschlüsse für Kochfeld, Backrohr, Geschirrspüler, Kühlschrank und Dunstabzug. Die Einbauküche selbst ist nicht enthalten.'],
@@ -468,22 +555,22 @@ const LP = {
       { src: '/assets/lp/img/material/bad.jpg', alt: 'Bad mit großformatigem Feinsteinzeug in Zementoptik und bodengleicher Dusche, Materialbeispiel', t: 'Feinsteinzeug, Zementoptik', code: 'Bad', p: 'Großformatig, helle Zementoptik in Elfenbein, im Duschbereich raumhoch. Bodengleiche Dusche mit Glasabtrennung, Armaturen in Chrom.', nw: MB },
       { src: '/assets/lp/img/material/tuer-ausschnitt.jpg', alt: 'Weiße Kassettentür im Alt-Wiener Stil mit Drücker in Messing matt, Materialbeispiel', t: 'Kassettentür', code: 'Innentüren', p: 'Weiß, in Alt-Wiener Ausführung, Drücker in Messing matt.', nw: MB }
     ] },
-    wechsel: { href: '/unsaniert', bild: '/assets/lp/img/bestand-durchbruch.jpg', alt: 'Zwei verbundene Räume im Ist-Zustand', h2: 'Lieber selbst<br>gestalten?', p: 'Jede Wohnung gibt es auch unsaniert: Fenster und Eingangstür neu, Leitungen bis zur Tür. Den Rest planen Sie.', ab: 'u', link: 'Unsaniert ansehen', nw: 'Foto, Ist-Zustand' }
+    wechsel: { href: '/unsaniert', bild: '/assets/lp/img/bestand-durchbruch.jpg', alt: 'Zwei verbundene Räume im Ist-Zustand', h2: 'Lieber selbst<br>gestalten?', p: 'Bis auf die Musterwohnung Top 17 gibt es jede Wohnung auch unsaniert: Leitungen bis zur Tür, den Rest planen Sie.', ab: 'u', link: 'Unsaniert ansehen', nw: 'Foto, Ist-Zustand' }
   },
   unsaniert: {
     v: 'u', name: 'unsaniert',
     title: 'Unsaniert kaufen: Altbauwohnungen in 1050 Wien | Das Wimmer',
-    desc: 'Altbauwohnungen in der Wimmergasse 20 im Bestand übernehmen und selbst gestalten. Fenster und Eingangstür bereits erneuert, Leitungen bis zur Wohnungstür. Margareten, 1050 Wien.',
+    desc: 'Altbauwohnungen in der Wimmergasse 20 im Bestand übernehmen und selbst gestalten, Leitungen bis zur Wohnungstür. Margareten, 1050 Wien.',
     standard: 'gestalten',
     varianten: { gestalten: { zeilen: ['Ihr Altbau.', 'Ihr Plan.'] }, preis: { zeilen: ['Altbau in', 'Margareten,', '{ab}.'] }, kompakt: { zeilen: ['Klein', 'anfangen.', 'Im Altbau.'], preset: { zimmer: 1 } }, vorher: { zeilen: ['Sehen, was', 'daraus', 'werden kann.'] } },
     bild: ['/assets/lp/img/bestand-ecke.jpg', 'Eckzimmer mit vier Fenstern im Ist-Zustand, unsaniert', 'Foto der Wohnung, Ist-Zustand'],
-    band: ['Fenster schon erneuert', 'Neue Wohnungseingangstür', 'Leitungen bis zur Tür', 'Rund drei Meter Raumhöhe', 'Unsaniert <span data-ab="u"></span>'],
-    aussage: 'Fenster und Eingangstür sind schon neu, die Leitungen liegen bis zur Wohnungstür. Was dahinter entsteht, entscheiden Sie: Boden, Bad, Küche und jedes Detail.',
+    band: ['Leitungen bis zur Tür', 'Gasanschluss und freie Kamine', 'Rund drei Meter Raumhöhe', 'Unsaniert <span data-ab="u"></span>'],
+    aussage: 'Die Leitungen liegen bis zur Wohnungstür, in vielen Wohnungen sind Fenster und Eingangstür schon neu. Was dahinter entsteht, entscheiden Sie: Boden, Bad, Küche und jedes Detail.',
     auf: { stil: 'walnuss', titel: 'Heute. Und was daraus werden kann.', hinweis: 'Links Fotos der Wohnungen im Ist-Zustand, rechts Symbolbilder, wie es aussehen könnte. Möblierung und Ausbau sind nicht im Kaufpreis enthalten.' },
     wort: 'Im<br>Bestand.', wortUnter: 'Was Sie übernehmen und was Sie selbst gestalten.',
     akk: [
-      ['Fenster bereits erneuert', 'Holz-Aluminium-Fenster mit Dreifachverglasung sind eingebaut und bleiben.'],
-      ['Neue Wohnungseingangstür', 'Die Wohnungseingangstür ist bereits erneuert.'],
+      ['Fenster', 'Holz-Aluminium-Fenster mit Dreifachverglasung sind in vielen Wohnungen bereits eingebaut. Den Stand je Wohnung zeigt der Wohnungsfinder.'],
+      ['Wohnungseingangstür', 'In vielen Wohnungen ist die Wohnungseingangstür bereits erneuert, den Stand je Wohnung zeigt der Wohnungsfinder.'],
       ['Leitungen bis zur Wohnungstür', 'Wasser, Strom, Internet, Kanal und Gegensprechanlage sind bis zur Wohnungstür erneuert. Dahinter beginnt Ihr Projekt.'],
       ['Gas und Kamine', 'Gasanschluss je Wohnung, eine Brennwerttherme ist möglich. Freie Kamine sind vorhanden.'],
       ['Grundriss und Bad', 'Bad- und WC-Positionen folgen der Bestandsstruktur, erste Überlegungen der Architektur zu Bad und WC liegen vor. Den Verkaufsplan sehen Sie im Wohnungsfinder.'],
@@ -605,12 +692,12 @@ S['das-projekt'] = {
 
 <section class="abschnitt"><div class="wrap">
   ${nr(1)}
-  ${kopfteil('Ein Haus mit Geschichte.<br>Ein Zuhause mit Zukunft.', 'Seit 1880 prägt das Haus an der Ecke Wimmergasse und Stolberggasse das Wiener Stadtbild. Historische Details wie Jugendstilfliesen, Stuck, Gusseisengeländer und alte Türen verleihen ihm bis heute seinen besonderen Charakter. Mit viel Gespür wird die historische Substanz bewahrt, sorgfältig restauriert und durch zeitgemäßes Wohnen ergänzt.')}
+  ${kopfteil('Ein Haus mit Geschichte.<br>Ein Zuhause mit Zukunft.', 'Seit 1880 prägt das Haus an der Ecke Wimmergasse und Stolberggasse das Wiener Stadtbild. Historische Details wie Stuck, Gusseisengeländer und alte Türen verleihen ihm bis heute seinen besonderen Charakter. Sie werden sorgfältig aufgearbeitet, die Gänge erhalten neue Fliesen im Jugendstil, und zeitgemäßes Wohnen kommt hinzu.')}
   <div class="zeit__spur" aria-hidden="true"></div>
   <div class="zeit" data-rv>
     <div class="zeit__el"><span class="zeit__jahr">1880</span><span class="zeit__titel">Errichtet</span><p>Gründerzeit-Eckhaus an der Wimmergasse und Stolberggasse.</p></div>
     <div class="zeit__el"><span class="zeit__jahr">2026</span><span class="zeit__titel">Instandsetzung</span><p>Fassade, Fenster, Kanal, Innenhof, Stiegenhaus und Elektro der Allgemeinteile.</p></div>
-    <div class="zeit__el"><span class="zeit__jahr">11/2026</span><span class="zeit__titel">Verkaufsstart</span><p>Jede leerstehende Wohnung saniert oder unsaniert.</p></div>
+    <div class="zeit__el"><span class="zeit__jahr">12/2026</span><span class="zeit__titel">Verkaufsstart</span><p>Leerstehende Wohnungen saniert oder unsaniert, die Musterwohnung Top 17 nur saniert.</p></div>
     <div class="zeit__el heute"><span class="zeit__jahr">Heute</span><span class="zeit__titel">In Umsetzung</span><p>Kellerabteile, Kinderwagen- und Fahrradraum, Bodenplatte im Keller.</p><span class="zeit__marke">Stand Dezember 2026</span></div>
     <div class="zeit__el"><span class="zeit__jahr">Danach</span><span class="zeit__titel">Dachgeschoss</span><p>Drei baubewilligte Ebenen, als Gesamtprojekt abgegeben.</p></div>
   </div>
@@ -618,9 +705,9 @@ S['das-projekt'] = {
 
 <section class="abschnitt stein"><div class="wrap">
   ${nr(2)}
-  ${kopfteil('Was bleibt.', 'Hausflur, Stiege und Bassena: Fotos aus dem Haus, Dezember 2026. Die historische Substanz wird bewahrt und sorgfältig restauriert.')}
+  ${kopfteil('Das Haus heute.', 'Hausflur, Stiege und Bassena: Fotos aus dem Haus, Dezember 2026. Stuck, Gusseisengeländer und historische Türen werden aufgearbeitet, die Gänge erhalten neue Fliesen im Jugendstil.')}
   <div class="tafeln g">
-    <figure>${bild('/assets/lp/img/haus-eingang.jpg', 'Hausflur mit Kugelleuchten und ornamentierten Bodenfliesen', 1400, 1050)}<figcaption><b>Hausflur</b>Ornamentierte Bodenfliesen und Kugelleuchten</figcaption></figure>
+    <figure>${bild('/assets/lp/img/haus-eingang.jpg', 'Hausflur mit Fliesenboden und Kugelleuchten, Foto Dezember 2026', 1400, 1050)}<figcaption><b>Hausflur</b>Foto aus dem Haus, Dezember 2026</figcaption></figure>
     <figure>${bild('/assets/lp/img/haus-stiege.jpg', 'Steinstufen mit Holzhandlauf', 1400, 1050)}<figcaption><b>Stiege</b>Steinstufen mit Holzhandlauf</figcaption></figure>
     <figure>${bild('/assets/lp/img/haus-bassena.jpg', 'Historische Bassena in einer Wandnische', 1200, 900)}<figcaption><b>Bassena</b>Die historische Wasserstelle am Gang</figcaption></figure>
   </div>
@@ -657,7 +744,7 @@ ${stoerer(r('ecke-abend'), 'Das Eckhaus in der Abendsonne, Rendering', 2000, 134
   </div>
   <p class="klein" style="margin-top:24px">Bildschirmwerte: RAL 9010 #F1ECE1 und RAL 9016 #F1F0EA nach RAL-Referenz, Curcuma 60 #E9DECC nach Caparol 3D-System. Maßgeblich sind Farbfächer und Bemusterung.</p>
   <div style="margin-top:clamp(72px,8vw,120px)">${material([
-    { breit: true, src: '/assets/lp/img/haustor-frontal.jpg', alt: 'Weißes zweiflügeliges Haustor mit Kassetten und Messinggriff, Wimmergasse 20, Frontalansicht', w: 1120, h: 1400, t: 'Haustor', code: 'Pos. 006', p: 'Zweiflügelig, weiß, mit Kassetten, Verdachung und Griff in Messing. Eingangstor und Hoftor erneuert.', nw: 'Foto' },
+    { breit: true, src: '/assets/lp/img/haustor-frontal.jpg', alt: 'Haustor der Wimmergasse 20, Frontalansicht auf Basis eines Fotos', w: 1120, h: 1400, t: 'Haustor', code: 'Pos. 005', p: 'Erneuerung des historischen Haustors nach dem Bestand aus dem Errichtungsjahr 1880, massive Eiche, Profilierung und Details nach historischem Vorbild.', nw: 'Ansicht auf Basis eines Fotos' },
     { breit: true, src: r('fenster'), alt: 'Fenster mit Verdachungen, Rendering', w: 2000, h: 1342, t: 'Fenster und Verdachungen', code: 'RAL 9010', p: 'Fensterverdachungen nach historischem Vorbild, Fenster außen in Reinweiß.', nw: RD }
   ])}</div>
 </div></section>
@@ -667,7 +754,7 @@ ${stoerer(r('ecke-abend'), 'Das Eckhaus in der Abendsonne, Rendering', 2000, 134
   ${kopfteil('Zum Durchblättern<br>und Mitnehmen.', 'Der Ausstattungs- und Produktkatalog der Allgemeinbereiche: das Farb- und Materialkonzept und alle dokumentierten Positionen, von der Gegensprechanlage bis zur Bestandseingangstüre.')}
   <div class="katalog" data-rv>${[1, 2, 3, 4, 5, 6, 7].map(i => `<a href="/assets/das-wimmer-produktkatalog.pdf#page=${i}" target="_blank" rel="noopener"><img src="/assets/katalog/seite-0${i}.webp" alt="Produktkatalog, Seite ${i}" width="1400" height="1981" loading="lazy"><span>Seite ${i}</span></a>`).join('')}</div>
   <div class="liste" style="margin-top:clamp(56px,6vw,88px)" data-rv>
-    <a class="liste__z" href="/assets/das-wimmer-produktkatalog.pdf" target="_blank" rel="noopener"><b>Produktkatalog</b><span>Ausstattung der Allgemeinbereiche, 7 Seiten, Stand 22.07.2026</span><em>PDF, 0,8 MB ${PF}</em></a>
+    <a class="liste__z" href="/assets/das-wimmer-produktkatalog.pdf" target="_blank" rel="noopener"><b>Produktkatalog</b><span>Ausstattung der Allgemeinbereiche, 7 Seiten, Stand 17.11.2026</span><em>PDF, 0,8 MB ${PF}</em></a>
     <button type="button" class="liste__z" data-anfrage-thema="Maßnahmen Dachgeschoss" data-titel="Maßnahmen Dachgeschoss" data-fakten="Durchgeführte Maßnahmen inklusive Schnittstellendefinition zwischen Bestand und Dach"><b>Maßnahmen Dachgeschoss</b><span>Durchgeführte Maßnahmen inklusive Schnittstellendefinition zwischen Bestand und Dach</span><em>Auf Anfrage ${PF}</em></button>
     <div class="liste__z" style="border-top:1px solid var(--linie)"><b>Bauträger</b><span>Die W20-Development GmbH, ein Unternehmen der Venture Property Holding, stellt sich vor.</span><em style="color:var(--grau)">In Vorbereitung</em></div>
   </div>
@@ -702,6 +789,7 @@ S.lage = {
       ${PUNKTE.map(([t], i) => `<div class="ziel" data-p="${i + 1}"><i>${i + 1}</i><span>${t}</span><b></b></div>`).join('')}
     </div>
   </div>
+  <div style="margin-top:clamp(72px,8vw,120px)">${reihe('Rund ums Haus.', 'Impressionen aus der Umgebung: Naschmarkt, Bacherpark, Wientalterrasse, Mariahilfer Straße und Margaretenplatz. Fotos von Wikimedia Commons, Urheber und Lizenz je Bild.', UMGEBUNG)}</div>
 </div></section>
 
 ${stoerer(r('daecher'), 'Das Haus mit neuem Dachgeschoss in der Dachlandschaft von Margareten, Rendering', 2000, 1342, RD)}<section class="abschnitt dunkel"><div class="wrap">
@@ -768,7 +856,7 @@ ${stoerer(r('ecke-tag'), 'Das Eckhaus Wimmergasse und Stolberggasse, Rendering',
 
 <section class="abschnitt abschnitt--eng"><div class="wrap">
   <div class="g" style="align-items:start;row-gap:40px">
-    <div style="grid-column:1/7" data-rv><img src="/assets/logo-vph.webp" alt="Logo Venture Property Holding" width="600" height="300" loading="lazy" style="max-width:260px;height:auto"></div>
+    <div style="grid-column:1/7" data-rv><img src="/assets/logo-vph.webp" alt="Logo Venture Property Holding" width="1200" height="379" loading="lazy" style="max-width:260px;height:auto"></div>
     <dl class="fakt" style="grid-column:7/13;font-size:15px" data-rv><dt>Gesellschaft</dt><dd>W20-Development GmbH, ein Unternehmen der Venture Property Holding</dd><dt>Adresse</dt><dd>Markgraf-Rüdiger-Straße 25/26, 1150 Wien</dd><dt>Firmenbuch</dt><dd>FN 651740 t, UID ATU81988725</dd><dt>Geschäftsführer</dt><dd>Markus Hudecek</dd><dt>Kontakt</dt><dd>+43 1 481 65 99, office@vph-wien.at</dd><dt>Web</dt><dd><a href="https://www.vph-wien.at" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor">www.vph-wien.at</a></dd></dl>
   </div>
 </div></section>
@@ -788,6 +876,8 @@ S.rechtliches = {
   <p>Vermarktung: UNIO. Inhalte dieser Website dienen der Vorabinformation und stellen kein Angebot im rechtlichen Sinn dar. Renderings sind Symbolbilder, Visualisierungen Gestaltungsbeispiele, Änderungen vorbehalten. Maßgeblich sind Kaufvertrag und Ausführungsplanung. <span class="pr">[Vollständiges Impressum vor Veröffentlichung ergänzen]</span></p>
   <h2 id="datenschutz">Datenschutzerklärung</h2>
   <p>Personenbezogene Daten aus dem Anfrageformular (Name, E-Mail, Telefon, Nachricht) werden ausschließlich zur Bearbeitung Ihrer Anfrage verarbeitet und nicht an Dritte weitergegeben. <span class="pr">[Vollständige Datenschutzerklärung inkl. Verantwortlichem, Rechtsgrundlagen, Speicherdauer, Betroffenenrechten und Hosting-Angaben vor Veröffentlichung ergänzen]</span></p>
+  <h2 id="bildnachweis">Bildnachweise</h2>
+  <p>Umgebungsfotos auf der Seite Lage von Wikimedia Commons: ${UMGEBUNG.map(u => `${u.t}: <a href="https://commons.wikimedia.org/wiki/File:${encodeURI(u.datei)}" target="_blank" rel="noopener">${u.autor}</a>, <a href="${u.lurl}" target="_blank" rel="noopener">${u.lizenz}</a>${u.nw.includes('zugeschnitten') ? ', zugeschnitten' : ''}`).join('; ')}. Renderings und Visualisierungen sind Symbolbilder, Materialbeispiele zeigen Materialien laut Bau- und Ausstattungsbeschreibung.</p>
   <h2>Wer diese Website gemacht hat.</h2>
   <p>Webdesign und Entwicklung. Diese Website wurde von <a href="https://www.ad.boutique/" target="_blank" rel="noopener">Ad Boutique</a> konzipiert, gestaltet und entwickelt, einer Digitalagentur in Wien mit Schwerpunkt Immobilienmarketing.</p>
   <p>Performance Marketing. Auch die digitale Vermarktung von Das Wimmer liegt bei Ad Boutique: <a href="https://www.ad.boutique/services/performance-marketing" target="_blank" rel="noopener">Performance Marketing von Ad Boutique</a>.</p>
@@ -795,9 +885,21 @@ S.rechtliches = {
 </div></div></section>`
 };
 
+// Variante 2 der Wohnungs-Unterseiten: Material als Slider statt Collage
+for (const [slug, v] of [['saniert', 's'], ['unsaniert', 'u']]) {
+  const voll = mixAus(v);
+  const mix = voll.slice(voll.indexOf('  <div class="mix" data-mix>'), voll.indexOf('  <div class="aus" data-rv>'));
+  if (!S[slug].body.includes(mix)) throw new Error('Collage in ' + slug + ' nicht gefunden');
+  S[slug + '-v2'] = Object.assign({}, S[slug], {
+    title: S[slug].title.replace(' | ', ' (Variante 2) | '), robots: 'noindex, nofollow', v2: true,
+    body: S[slug].body.split(mix).join('  ' + reihe('Eiche, Feinsteinzeug,<br>Messing und Weiß.', 'Materialien laut Bau- und Ausstattungsbeschreibung, als Materialbeispiel gezeigt.', MATERIAL_REIHE) + '\n')
+  });
+}
+
 let fehler = 0;
 for (const [slug, o] of Object.entries(S)) {
-  const html = seite(slug, o).replace(/\.((?:<\/span>)*)(<\/h[1-3]>)/g, '$1$2');
+  let html = seite(slug, o).replace(/\.((?:<\/span>)*)(<\/h[1-3]>)/g, '$1$2');
+  if (o.v2) html = html.replace(/href="\/(saniert|unsaniert)(["#?])/g, 'href="/$1-v2$2').replace(/href="\/"/g, 'href="/startseite-v2"');
   if (/[–—·]/.test(html)) { console.error('Gedankenstrich oder Trennpunkt in ' + slug); fehler++; }
   if (/\.((?:<\/span>)*)<\/h[1-3]>/.test(html)) { console.error('Titel mit Schlusspunkt in ' + slug); fehler++; }
   if (/\/assets\/stage\//.test(html)) { console.error('Bild aus stage/ (Herkunft unklar) in ' + slug); fehler++; }
