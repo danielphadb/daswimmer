@@ -55,7 +55,7 @@
   /* Haus: Zonen beschriften und verknuepfen */
   function zonenText(eb) {
     var l = verfuegbar().filter(function (e) { return e.ebene === eb; });
-    return eb + ', ' + (l.length ? l.length + ' frei' : 'vermietet');
+    return eb + ', ' + (l.length ? l.length + ' frei' : 'derzeit vergeben');
   }
   $$('.haus__zone[data-ebene]').forEach(function (z) {
     var eb = z.getAttribute('data-ebene');
@@ -74,7 +74,7 @@
     if (eb === 'DG') return;
     var l = verfuegbar().filter(function (e) { return e.ebene === eb; });
     var sp = a.querySelector('span');
-    if (sp) sp.textContent = l.length ? wohnungen(l.length) + ', ' + abGesamt(l) : 'derzeit vermietet';
+    if (sp) sp.textContent = l.length ? wohnungen(l.length) + ', ' + abGesamt(l) : 'derzeit vergeben';
   });
   $$('.hausteaser .haus__zone').forEach(function (z) {
     z.addEventListener('click', function () {
@@ -190,7 +190,7 @@
           '<button type="button" data-z="u" aria-pressed="' + (z === 'u') + '"' + (e.u == null ? ' disabled' : '') + '>Unsaniert</button>' +
         '</div>' +
         '<div><div class="zustand__preis">' + (frei(e) ? preis(e[z]) : 'Reserviert') + '</div><p class="zustand__text">' + L.text + '</p>' +
-          '<ul class="zustand__liste">' + L.liste.map(function (x) { if (x === 'FENSTER') x = e.fensterTuer ? 'Fenster und Eingangstür bereits erneuert' : 'Fenster und Eingangstür: Stand laut Bauträger [prüfen]'; return '<li>' + pr(x) + '</li>'; }).join('') + '</ul>' +
+          '<ul class="zustand__liste">' + L.liste.map(function (x) { if (x === 'FENSTER') x = e.fensterTuer ? 'Fenster und Eingangstür bereits erneuert' : e.fensterBestand ? 'Fenster und Eingangstür im Bestand' : 'Fenster und Eingangstür: Stand laut Bauträger [prüfen]'; return '<li>' + pr(x) + '</li>'; }).join('') + '</ul>' +
           (location.pathname.replace(/-v2$/, '') !== L.href ? '<p class="zustand__mehr"><a href="' + L.href + (/-v2$/.test(location.pathname) ? '-v2' : '') + '">Mehr zu ' + NAME[z] + '</a></p>' : '') + '</div>' +
         '<dl class="fakt"><dt>Nutzfläche</dt><dd>' + qm(e.nfl) + '</dd><dt>Zimmer</dt><dd>' + e.zimmer + '</dd><dt>Geschoss</dt><dd>' + e.ebene + '</dd><dt>Ausrichtung</dt><dd>' + e.richtung + '</dd><dt>Seite</dt><dd>' + e.lage + '</dd>' +
         (e.frei.length ? '<dt>Freifläche</dt><dd>' + e.frei.map(function (f) { return f[0] + ' ' + qm(f[1]); }).join(', ') + '</dd>' : '') + '</dl>' +

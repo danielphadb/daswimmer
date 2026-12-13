@@ -10,7 +10,7 @@ const path = require('path');
 const R = path.join(__dirname, '..');
 const LOGO = fs.readFileSync(path.join(__dirname, 'logo-header.svg.txt'), 'utf8');
 const WORT = fs.readFileSync(path.join(__dirname, 'logo-wort.svg.txt'), 'utf8');
-const V = 'v=32';
+const V = 'v=34';
 const PF = '<svg class="pfeil" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8"/></svg>';
 const PFAB = '<svg class="pfeil pfeil--ab" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8"/></svg>';
 const OVAL = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8"/></svg>';
@@ -92,7 +92,7 @@ const FENSTER = `<div class="fenster" id="fenster" hidden role="dialog" aria-mod
       <button class="knopf knopf--voll" type="submit">Anfrage senden ${PF}</button>
       <p class="meldung" id="meldung" role="status"></p>
     </form>
-    <div id="fenster-danke" hidden><p>Danke. Verkaufsplan und Unterlagen kommen innerhalb eines Werktags.</p></div>
+    <div id="fenster-danke" hidden><p>Danke für Ihre Anfrage. Wir melden uns mit Verkaufsplan und ersten Infos zur Wohnung.</p></div>
     <p class="fenster__kontakt">${KONTAKT}</p>
   </div>
 </div>`;
@@ -139,7 +139,7 @@ function finder(n, h2, p, zustand, vermietet) {
         <tbody id="einheiten"></tbody>
       </table>
       <p class="leer" id="leer" hidden>Keine Wohnung entspricht dieser Auswahl. <button type="button" class="textlink" id="zuruecksetzen">Filter zurücksetzen</button></p>
-      <p class="finder__fuss">Preise laut Preisliste des Bauträgers vom 03.12.2026, Flächen laut Nutzwertgutachten vom 30.11.2026, Grundrisse laut Verkaufsplänen, vorbehaltlich Irrtum und Änderungen. ${vermietet ? 'Das Dachgeschoss ist nicht gelistet, Details weiter unten. Die Top-Nummern 8, 9, 15, 16 und 25 sind durch Zusammenlegungen nicht vergeben.' : 'Vermietete Einheiten für Anleger und das Dachgeschoss finden Sie unter <a href="/wohnungen" style="border-bottom:1px solid currentColor">Alle Wohnungen</a>.'}</p>
+      <p class="finder__fuss">Preise laut Preisliste des Bauträgers vom 03.12.2026, Flächen laut Nutzwertgutachten vom 30.11.2026, Grundrisse laut Verkaufsplänen, vorbehaltlich Irrtum und Änderungen. ${vermietet ? 'Das Dachgeschoss ist nicht gelistet, Details weiter unten. Die Top-Nummern 8, 9, 15, 16 und 25 sind durch Zusammenlegungen nicht vergeben.' : 'Das Dachgeschoss finden Sie unter <a href="/wohnungen#dachgeschoss" style="border-bottom:1px solid currentColor">Alle Wohnungen</a>.'}</p>
     </div>
   </div>
 </div></section>`;
@@ -387,7 +387,7 @@ S.index = {
 <section class="kapitel kapitel--eng"><div class="wrap">
   <h2 class="titel-b" data-zeilen>Das Wimmer im Überblick.</h2>
   <div class="ueberblick g">
-    ${[[r('ecke-tag'), 'Das Eckhaus, Rendering', 'Haus', ['Gründerzeit-Eckhaus von 1880', 'Ecke Wimmergasse und Stolberggasse', 'Allgemeinteile umfassend revitalisiert', 'Neuer Personenaufzug im Innenhof']],
+    ${[[r('ecke-tag'), 'Das Eckhaus, Rendering', 'Haus', ['Gründerzeit-Eckhaus von 1880', 'Ecke Wimmergasse und Stolberggasse', 'Allgemeinteile umfassend revitalisiert', 'Natursteinpflaster und Grünstreifen im Innenhof']],
        ['/assets/lp/img/vis-ecke-klassik.jpg', 'Eckzimmer eingerichtet, Symbolbild', 'Wohnungen', ['19 Altbau-Wohnungen, ca. 23 bis 77 m²', 'Saniert oder unsaniert, zwei Preise', 'Raumhöhe rund 3 m', 'Leitungen bis zur Wohnungstür erneuert']],
        [r('dach-neu'), 'Das neue Dachgeschoss, Rendering', 'Dachgeschoss', ['Drei baubewilligte Ebenen', 'Ca. 713 m² bewilligte gewichtete Nutzfläche', 'Als Gesamtprojekt, auf Anfrage']],
        [r('gasse'), 'Die Gasse am Haus, Rendering', 'Lage', ['Margareten, 1050 Wien', 'Buslinien 12A und 59A, 3 Min', 'Künftige U2-Station in wenigen Gehminuten', 'Naschmarkt, 10 Min']]].map(([src, alt, t, li]) => `<div class="ueberblick__el" data-rv>${bild(src, alt, 2000, 1333)}<h3>${t}</h3><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}
@@ -473,9 +473,9 @@ ${stoerer(r('ecke-nacht'), 'Das Eckhaus am Abend, beleuchtet, Rendering', 2000, 
 }
 S.wohnungen = {
   title: 'Wohnungen: Altbau saniert oder unsaniert | Das Wimmer, 1050 Wien',
-  desc: 'Wohnungsfinder Das Wimmer: Altbauwohnungen von ca. 23 bis 77 m² saniert oder unsaniert, mit Grundriss und Preis je Wohnung, vermietete Einheiten für Anleger und das Dachgeschoss als Gesamtprojekt.',
+  desc: 'Wohnungsfinder Das Wimmer: Altbauwohnungen von ca. 23 bis 77 m² saniert oder unsaniert, mit Grundriss und Preis je Wohnung, und das Dachgeschoss als Gesamtprojekt.',
   og: '/assets/lp/img/vis-ecke-klassik.jpg', aktiv: '/wohnungen', finder: true,
-  seite: { vermietet: true },
+  seite: { vermietet: false },
   body: `${titel('Vom Altbau-Original<br>bis zum Dach über Wien.', '19 Altbau-Wohnungen, ca. 23 bis 77 m², dazu Atelier und Geschäftslokal. Jede leerstehende Wohnung gibt es saniert oder unsaniert, mit zwei Preisen, die Musterwohnung Top 17 nur saniert. Darüber das Dachgeschoss, drei Ebenen, ein Projekt.')}
 
 ${objekt(1, '')}
@@ -520,7 +520,7 @@ ${stoerer(r('ecke-blau'), 'Das Eckhaus zur blauen Stunde, Rendering', 2000, 1342
       <p>Über dem Bestand entsteht Platz für drei neue Ebenen: ein Rohdachboden mit Baubewilligung und ca. 713 m² bewilligter gewichteter Nutzfläche, der als Ganzes abgegeben wird.</p>
       <dl class="fakt"><dt>Ebenen</dt><dd>1. bis 3. Dachgeschoss</dd><dt>Nutzfläche</dt><dd>ca. 713 m² bewilligte gewichtete Nutzfläche</dd><dt>Status</dt><dd>Baubewilligt</dd><dt>Freiflächen</dt><dd>Dachterrassen laut Planung</dd><dt>Vorleistungen</dt><dd>Mauerwerksverpressungen, Aufzugsschacht bis Oberkante Hofniveau, Installationsschächte bis Oberkante Dachboden, Heizraum, Steigleitungen, Blitzschutzanlage hofseitig. Bodenplatte im Keller in Umsetzung.</dd><dt>Verkauf</dt><dd>Als Gesamtprojekt, auf Anfrage</dd></dl>
       <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:center;margin-top:32px"><button type="button" class="knopf" data-anfrage-thema="Dachgeschoss" data-titel="Dachgeschoss" data-fakten="Gesamtprojekt, ca. 713 m² bewilligte gewichtete Nutzfläche">Unterlagen anfragen ${PF}</button><a class="textlink" href="/das-projekt#massnahmen">Alle Vorleistungen ${PF}</a></div>
-      <p class="klein" style="margin-top:28px">Energieausweis Bestand (EG bis 3. OG): HWB 110,1 kWh/m²a, fGEE 1,99, Klasse D. Dachgeschoss: Energieausweis in Erstellung.</p>
+      <p class="klein" style="margin-top:28px">Energieausweis Bestand (EG bis 3. OG) vom 10.07.2026, gültig bis 09.07.2036: HWB 110,1 kWh/m²a, fGEE 1,99, Klasse D. Dachgeschoss: Energieausweis in Erstellung.</p>
     </div>
   </div>
 </div></section>`
@@ -546,7 +546,8 @@ const LP = {
       ['Eigene Therme, Radiatoren', 'Gas-Brennwert-Kombitherme in der Wohnung für Heizung und Warmwasser, vorbehaltlich behördlicher und haustechnischer Genehmigung. Weiße Plattenheizkörper, zentrales Raumthermostat mit Bedienung über das Smartphone.'],
       ['Elektro, Licht und Sicherheit', 'Erneuerte Elektroinstallation, soweit möglich unter Putz. Schalterprogramm Gira E2 in Reinweiß, Video-Innensprechstelle mit Türöffner, soweit mit dem bestehenden Gebäudesystem kompatibel, Rauchwarnmelder mit Langzeitbatterie.'],
       ['Küche', 'Alle Anschlüsse für Kochfeld, Backrohr, Geschirrspüler, Kühlschrank und Dunstabzug. Die Einbauküche selbst ist nicht enthalten.'],
-      ['Wände und Decken', 'Gespachtelt und in Reinweiß oder Verkehrsweiß gestrichen. Deckenleisten und Deckenrosetten auf Wunsch gegen Aufpreis.']
+      ['Wände und Decken', 'Gespachtelt und in Reinweiß oder Verkehrsweiß gestrichen. Deckenleisten und Deckenrosetten auf Wunsch gegen Aufpreis.'],
+      ['Ablauf und Sicherheit', 'Die Sanierung erfolgt rund 2 bis 3 Monate nach Kaufvertrag. Der Kaufpreis liegt auf dem Treuhandkonto der Treuhänderin und wird erst nach Fertigstellungsanzeige und schlüsselfertiger Übergabe ausbezahlt. Als Musterwohnung dient Top 17.']
     ],
     quelle: 'Bau- und Ausstattungsbeschreibung schlüsselfertig, Entwurf vom 17.11.2026. Richtprodukte oder gleichwertig, maßgeblich ist der Kaufvertrag.',
     stilTitel: 'So kann es<br>aussehen.', stilText: 'Symbolbilder, damit Sie sich die Räume besser vorstellen können: drei Einrichtungsideen für dieselben Räume, als Visualisierung auf Basis echter Fotos der leeren Wohnungen. Möblierung und Einrichtung sind nicht im Kaufpreis enthalten.',
@@ -573,8 +574,9 @@ const LP = {
       ['Wohnungseingangstür', 'In vielen Wohnungen ist die Wohnungseingangstür bereits erneuert, den Stand je Wohnung zeigt der Wohnungsfinder.'],
       ['Leitungen bis zur Wohnungstür', 'Wasser, Strom, Internet, Kanal und Gegensprechanlage sind bis zur Wohnungstür erneuert. Dahinter beginnt Ihr Projekt.'],
       ['Gas und Kamine', 'Gasanschluss je Wohnung, eine Brennwerttherme ist möglich. Freie Kamine sind vorhanden.'],
-      ['Grundriss und Bad', 'Bad- und WC-Positionen folgen der Bestandsstruktur, erste Überlegungen der Architektur zu Bad und WC liegen vor. Den Verkaufsplan sehen Sie im Wohnungsfinder.'],
-      ['Das Haus', 'Fassade, Dach, Stiegenhaus, Innenhof, Aufzug und Steigleitungen setzt der Bauträger instand.']
+      ['Grundriss und Bad', 'Die Architektur hat erste Überlegungen zur Planung von Bad und WC angestellt. Den Verkaufsplan sehen Sie im Wohnungsfinder.'],
+      ['Das Haus', 'Fassade, Stiegenhaus, Innenhof und Steigleitungen setzt der Bauträger instand.'],
+      ['Umbau und Behörde', 'Ihre Sanierung reichen Sie über eine Bauanzeige ein, baurechtliche Einreichungen laufen über das Büro Buschina. Die statische Abnahme erfolgt durch einen Prüfingenieur. Alle Baumaßnahmen sind bis 30.06.2029 abzuschließen. Details regelt der Kaufvertrag.']
     ],
     quelle: 'Angaben laut Bauträger. Maßgeblich ist der Kaufvertrag.',
     stilTitel: 'Was daraus<br>werden kann.', stilText: 'Symbolbilder als Anregung für Ihre eigene Planung: drei Einrichtungsideen für dieselben leeren Räume, als Visualisierung auf Basis echter Fotos. Ausbau, Möblierung und Einrichtung sind nicht im Kaufpreis enthalten.',
@@ -662,7 +664,7 @@ const ALLG = [
   ['Fassade und Gebäudehülle', 'Instandsetzung schadhafter Fassadenflächen; Verblechungen, Gesimse, Fassadenprofile und Fensterverdachungen überarbeitet bzw. ergänzt; Wärmedämmung in vorgesehenen Bereichen hergestellt.'],
   ['Fenster, Türen und Zugänge', 'Holz-Aluminium-Fenster mit Dreifachverglasung in leerstehenden Wohnungen; Sanierung erhaltener Bestandsfenster und Stiegenhaustüren; Schacht- und Eingangstüren adaptiert; Eingangstor und Hoftor erneuert.'],
   ['Kanal und Entwässerung', 'Kanalleitungen im Hof- und Einfahrtsbereich samt Schächten, Regensinkkästen, Hofabläufen und Gullyvorbereitungen hergestellt bzw. angepasst; Innenhofentwässerung fachgerecht angeschlossen.'],
-  ['Innenhof, Aufzug und Loggien', 'Gefälleausbildung zur Oberflächenentwässerung; neuer Bodenaufbau; Natursteinpflaster; Grünstreifen, Pflanzbereiche und erforderliche Abgrenzungen hergestellt bzw. adaptiert. Neuer Personenaufzug im Innenhof, eine Erschließung, die das Haus bisher nicht hatte. Zubau von Loggien bei Top 5, 12, 19 und 26.'],
+  ['Innenhof und Loggien', 'Gefälleausbildung zur Oberflächenentwässerung; neuer Bodenaufbau; Natursteinpflaster; Grünstreifen, Pflanzbereiche und erforderliche Abgrenzungen hergestellt bzw. adaptiert. Loggien bei Top 5, 12, 19 und 26.'],
   ['Müllraum und Nebenflächen', 'Müllraum im Einfahrtsbereich baulich hergestellt: Bodenaufbau, Durchbrüche, Abmauerungen, Putz, Malerei, Brandschutztüre und Entlüftung über Bestand bzw. mechanisch.'],
   ['Stiegenhaus und Gänge', 'Putz-, Spachtel- und Malerarbeiten; Stuck-, Sockel- und Wandanschlüsse überarbeitet; neuer Bodenaufbau und Fliesenbeläge; Fußabstreifer; abgehängte Decken, Leitungsführung und Revisionsöffnungen hergestellt.'],
   ['Elektro und Beleuchtung', 'Elektroinstallation der Allgemeinbereiche erneuert bzw. adaptiert; Stiegenhaus- und Hofbeleuchtung samt Leitungsführungen hergestellt.']
