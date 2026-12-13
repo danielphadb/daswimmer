@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varianten: Das Haus in Kürze</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/w/w.css?v=6">
+<style>
+/* Nur zur Auswahl, nicht Teil der Website. Drei Varianten fuer den Abschnitt "Das Haus in Kuerze". */
+.vk{padding:120px 0 60px;background:var(--papier)}
+.vk__marke{font-size:12px;color:var(--grau);margin-bottom:14px}
+.vk h2{font-size:clamp(40px,4.6vw,72px)}
+.vk p{max-width:46em;color:var(--grau);margin-top:18px}
+.vk + .vk{border-top:0}
+
+/* A: Fakten im Takt, Bild wechselt mit Wischer */
+.a{height:600vh;position:relative}
+.a__buehne{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:5fr 7fr;align-items:center;gap:var(--gut);padding:0 var(--rand);max-width:var(--max);margin:0 auto}
+.a__text{position:relative;height:60vh}
+.a__fakt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.a__fakt.an{opacity:1;transform:none}
+.a__fakt b{font-family:var(--display);font-weight:200;font-size:clamp(80px,10vw,170px);line-height:.9;letter-spacing:-.04em}
+.a__fakt b small{font-size:.32em;letter-spacing:0;margin-left:8px}
+.a__fakt span{font-size:20px;margin-top:22px;max-width:18em}
+.a__fakt em{font-style:normal;font-size:12px;color:var(--grau);margin-top:10px}
+.a__bilder{position:relative;height:76vh;overflow:hidden;background:var(--stein)}
+.a__bilder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transition:clip-path 1s var(--ease),transform 1.6s var(--ease);transform:scale(1.08)}
+.a__bilder img.an{clip-path:inset(0 0 0 0);transform:none}
+.a__bilder img.weg{clip-path:inset(0 0 0 0);transform:none}
+.a__fort{position:absolute;left:var(--rand);bottom:6vh;display:flex;gap:10px;align-items:center;font-size:12px;color:var(--grau)}
+.a__fort i{display:block;width:28px;height:2px;background:var(--linie)}
+.a__fort i.an{background:var(--amber)}
+
+/* B: Filmstreifen, vertikal scrollen bewegt horizontal */
+.b{height:420vh;position:relative;background:var(--nacht);color:var(--papier)}
+.b__buehne{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.b__kopf{padding:0 var(--rand);max-width:var(--max);margin:0 auto 4vh;width:100%;display:flex;justify-content:space-between;align-items:end}
+.b__kopf h3{font-family:var(--display);font-weight:200;font-size:clamp(34px,3.4vw,54px)}
+.b__kopf span{font-size:13px;color:rgba(250,249,246,.6)}
+.b__spur{display:flex;gap:var(--gut);padding-left:var(--rand);will-change:transform}
+.b__karte{flex:none;width:min(34vw,520px)}
+.b__karte:nth-child(even){margin-top:8vh}
+.b__bild{height:52vh;overflow:hidden}
+.b__bild img{width:100%;height:120%;object-fit:cover;transform:translateY(var(--p,0))}
+.b__karte b{display:block;font-family:var(--display);font-weight:200;font-size:44px;margin-top:18px;line-height:1}
+.b__karte span{display:block;font-size:14px;color:rgba(250,249,246,.7);margin-top:8px;max-width:26em}
+.b__karte em{display:block;font-style:normal;font-size:11px;color:rgba(250,249,246,.45);margin-top:6px}
+.b__balken{position:absolute;left:var(--rand);right:var(--rand);bottom:6vh;height:1px;background:var(--linie-hell)}
+.b__balken i{display:block;height:1px;background:var(--amber);width:var(--f,0%)}
+
+/* C: Bild oeffnet sich, Zahlen zaehlen, Collage faellt ein */
+.c{height:360vh;position:relative}
+.c__buehne{position:sticky;top:0;height:100vh;overflow:hidden}
+.c__bild{position:absolute;inset:0;clip-path:inset(var(--y,30%) var(--x,34%) var(--y,30%) var(--x,34%));}
+.c__bild img{width:100%;height:100%;object-fit:cover;transform:scale(var(--s,1.25))}
+.c__schatten{position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,28,51,.7),rgba(15,28,51,0) 55%);opacity:var(--o,0)}
+.c__titel{position:absolute;left:0;right:0;top:12vh;text-align:center;font-family:var(--display);font-weight:200;font-size:clamp(40px,5vw,84px);opacity:calc(1 - var(--g,0) * 2.6);color:var(--ink);z-index:2}
+.c__zahlen{position:absolute;left:var(--rand);right:var(--rand);bottom:8vh;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gut);color:var(--papier);opacity:var(--o,0)}
+.c__zahlen b{display:block;font-family:var(--display);font-weight:200;font-size:clamp(48px,5vw,88px);line-height:1}
+.c__zahlen span{font-size:14px;color:rgba(250,249,246,.75)}
+.c__nw{position:absolute;right:var(--rand);top:calc(var(--kopf) + 12px);font-size:11px;color:var(--papier);opacity:var(--o,0)}
+.c__collage{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 var(--rand);max-width:var(--max);margin:-30vh auto 0;position:relative}
+.c__collage figure{aspect-ratio:3/4;overflow:hidden;transform:translateY(80px);opacity:0;transition:transform 1.1s var(--ease),opacity 1.1s var(--ease)}
+.c__collage figure.in{transform:none;opacity:1}
+.c__collage figure:nth-child(2){transition-delay:.1s}.c__collage figure:nth-child(3){transition-delay:.2s}.c__collage figure:nth-child(4){transition-delay:.3s}
+.c__collage img{width:100%;height:100%;object-fit:cover}
+.c__collage figcaption{color:var(--grau)}
+.ende{padding:20vh 0;text-align:center;color:var(--grau)}
+@media (max-width:760px){
+  .a__buehne{grid-template-columns:1fr;align-content:center;gap:16px}
+  .a__text{height:30vh}.a__bilder{height:44vh}
+  .a__fakt b{font-size:72px}.a__fakt span{font-size:16px}
+  .b__karte{width:78vw}.b__karte:nth-child(even){margin-top:0}
+  .c__zahlen{grid-template-columns:1fr 1fr}
+  .c__collage{grid-template-columns:1fr 1fr;margin-top:6vh}
+}
+</style>
+</head>
+<body>
+
+<section class="vk"><div class="wrap">
+  <p class="vk__marke">Variante A</p>
+  <h2>Fakten im Takt.</h2>
+  <p>Der Abschnitt bleibt stehen, beim Scrollen wechselt links eine große Zahl mit einem Satz, rechts wischt das passende Bild von unten herein. Fünf Takte, ein Fortschrittsbalken. Ruhig, gut lesbar, jede Aussage hat ihren eigenen Moment.</p>
+</div></section>
+<section class="a" id="a">
+  <div class="a__buehne">
+    <div class="a__text">
+      <div class="a__fakt"><b>1880</b><span>Gründerzeit-Eckhaus an der Ecke Wimmergasse und Stolberggasse.</span><em>Rendering, Symbolbild</em></div>
+      <div class="a__fakt"><b>3<small>m</small></b><span>Raumhöhe im Altbau, rund drei Meter.</span><em>Foto, Ist-Zustand</em></div>
+      <div class="a__fakt"><b>3-fach</b><span>Holz-Aluminium-Fenster mit Dreifachverglasung, in den leeren Wohnungen bereits eingebaut.</span><em>Foto, Ist-Zustand</em></div>
+      <div class="a__fakt"><b>Haustor</b><span>Zweiflügelig, mit Kassetten und Messinggriff. Historische Details bleiben.</span><em>Foto</em></div>
+      <div class="a__fakt"><b><span data-anzahl="alle"></span></b><span>Wohnungen verfügbar, saniert oder unsaniert, <span data-ab="alle"></span>.</span><em>Preisliste 03.12.2026</em></div>
+    </div>
+    <div class="a__bilder">
+      <img src="/assets/w/r/ecke-tag.jpg" alt="">
+      <img src="/assets/lp/img/bestand-zimmer.jpg" alt="">
+      <img src="/assets/lp/img/bestand-ecke.jpg" alt="">
+      <img src="/assets/lp/img/haustor-hoch.jpg" alt="">
+      <img src="/assets/lp/img/bestand-rohzustand.jpg" alt="">
+    </div>
+  </div>
+  <div class="a__fort" style="position:sticky;bottom:6vh"></div>
+</section>
+
+<section class="vk"><div class="wrap">
+  <p class="vk__marke">Variante B</p>
+  <h2>Filmstreifen.</h2>
+  <p>Auf Navy: Beim Scrollen nach unten fährt eine Reihe aus Bildkarten seitlich durch, jedes Bild bewegt sich in sich leicht mit. Wie ein Rundgang durchs Haus, von der Straße über Haustor und Stiege bis in die Wohnung.</p>
+</div></section>
+<section class="b" id="b">
+  <div class="b__buehne">
+    <div class="b__kopf"><h3>Ein Rundgang durchs Haus.</h3><span>Weiter scrollen</span></div>
+    <div class="b__spur">
+      <div class="b__karte"><div class="b__bild"><img src="/assets/w/r/ecke-tag.jpg" alt=""></div><b>1880</b><span>Gründerzeit-Eckhaus, Ecke Wimmergasse und Stolberggasse</span><em>Rendering, Symbolbild</em></div>
+      <div class="b__karte"><div class="b__bild"><img src="/assets/lp/img/haustor-hoch.jpg" alt=""></div><b>Haustor</b><span>Zweiflügelig, Kassetten, Messinggriff</span><em>Foto</em></div>
+      <div class="b__karte"><div class="b__bild"><img src="/assets/lp/img/haus-eingang.jpg" alt=""></div><b>Hausflur</b><span>Ornamentierte Bodenfliesen und Kugelleuchten</span><em>Foto aus dem Haus</em></div>
+      <div class="b__karte"><div class="b__bild"><img src="/assets/lp/img/haus-stiege.jpg" alt=""></div><b>Stiege</b><span>Steinstufen mit Holzhandlauf</span><em>Foto aus dem Haus</em></div>
+      <div class="b__karte"><div class="b__bild"><img src="/assets/lp/img/bestand-ecke.jpg" alt=""></div><b>ca. 3 m</b><span>Raumhöhe, Fenster bereits erneuert</span><em>Foto, Ist-Zustand</em></div>
+      <div class="b__karte"><div class="b__bild"><img src="/assets/lp/img/material/parkett.jpg" alt=""></div><b>Saniert</b><span>Fischgrät in Eiche laut Bau- und Ausstattungsbeschreibung</span><em>Materialbeispiel</em></div>
+    </div>
+    <div class="b__balken"><i></i></div>
+  </div>
+</section>
+
+<section class="vk"><div class="wrap">
+  <p class="vk__marke">Variante C</p>
+  <h2>Das Bild öffnet sich.</h2>
+  <p>Ein kleines Bild in der Mitte wird beim Scrollen größer, bis es die ganze Fläche füllt. Dann erscheinen die Kennzahlen darüber, danach fällt eine kleine Collage mit Details ein. Der stärkste Effekt der drei, passt gut direkt nach dem Einstieg.</p>
+</div></section>
+<section class="c" id="c">
+  <div class="c__buehne">
+    <div class="c__titel">Das Haus in Kürze.</div>
+    <div class="c__bild"><img src="/assets/w/r/ecke-herbst.jpg" alt=""></div>
+    <div class="c__schatten"></div>
+    <span class="c__nw">Rendering, Symbolbild</span>
+    <div class="c__zahlen">
+      <div><b data-z="1880">1880</b><span>Gebaut</span></div>
+      <div><b data-z="3">3</b><span>Meter Raumhöhe, rund</span></div>
+      <div><b data-z="19">19</b><span>Altbau-Wohnungen im Haus</span></div>
+      <div><b data-z="713">713</b><span>m² Dachgeschoss, bewilligt gewichtet, ca.</span></div>
+    </div>
+  </div>
+</section>
+<div class="c__collage">
+  <figure><img src="/assets/lp/img/haustor-hoch.jpg" alt=""><figcaption>Haustor, Foto</figcaption></figure>
+  <figure><img src="/assets/lp/img/haus-eingang.jpg" alt=""><figcaption>Hausflur, Foto</figcaption></figure>
+  <figure><img src="/assets/lp/img/material/parkett.jpg" alt=""><figcaption>Fischgrät in Eiche, Materialbeispiel</figcaption></figure>
+  <figure><img src="/assets/lp/img/bestand-rohzustand.jpg" alt=""><figcaption>Wohnung im Rohzustand, Foto</figcaption></figure>
+</div>
+<div class="ende">Ende der Varianten</div>
+
+<script src="/assets/lp/einheiten.js?v=6"></script>
+<script>
+(function(){
+  var W=window.WIMMER, frei=W.einheiten.filter(function(e){return e.status!=='reserviert'});
+  var min=Math.min.apply(null,frei.map(function(e){return e.u!=null?e.u:e.s}));
+  document.querySelectorAll('[data-anzahl]').forEach(function(e){e.textContent=frei.length});
+  document.querySelectorAll('[data-ab]').forEach(function(e){e.textContent='ab € '+String(min).replace(/\B(?=(\d{3})+(?!\d))/g,'.')});
+  var A=document.getElementById('a'),fa=A.querySelectorAll('.a__fakt'),ia=A.querySelectorAll('.a__bilder img'),fort=A.querySelector('.a__fort');
+  fort.innerHTML='<span>01</span>'+Array.prototype.map.call(fa,function(){return '<i></i>'}).join('')+'<span>0'+fa.length+'</span>';
+  var balken=fort.querySelectorAll('i');
+  var B=document.getElementById('b'),spur=B.querySelector('.b__spur'),bb=B.querySelector('.b__balken'),bimg=B.querySelectorAll('.b__bild img');
+  var C=document.getElementById('c'),zl=C.querySelectorAll('[data-z]'),gezaehlt=false;
+  function p(el){var r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(el.offsetHeight-innerHeight)))}
+  function tick(){
+    var pa=p(A),i=Math.min(fa.length-1,Math.floor(pa*fa.length));
+    fa.forEach(function(f,j){f.classList.toggle('an',j===i)});
+    ia.forEach(function(im,j){im.classList.toggle('an',j<=i)});
+    balken.forEach(function(b,j){b.classList.toggle('an',j<=i)});
+    var pb=p(B),weit=spur.scrollWidth-innerWidth+80;
+    spur.style.transform='translateX('+(-pb*weit)+'px)';bb.style.setProperty('--f',(pb*100)+'%');
+    bimg.forEach(function(im){var r=im.parentNode.getBoundingClientRect();im.style.setProperty('--p',((r.left/innerWidth)-.5)*-40+'px')});
+    var pc=p(C),o=Math.min(1,pc/.55);
+    C.style.setProperty('--g',o);C.style.setProperty('--x',(34*(1-o))+'%');C.style.setProperty('--y',(30*(1-o))+'%');C.style.setProperty('--s',(1.25-.25*o));
+    C.style.setProperty('--o',Math.max(0,(pc-.45)/.3));
+    if(pc>.6&&!gezaehlt){gezaehlt=true;zl.forEach(function(b){var z=+b.getAttribute('data-z'),t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(z*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(s)})(t0)})}
+  }
+  addEventListener('scroll',function(){requestAnimationFrame(tick)},{passive:true});addEventListener('resize',tick);tick();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.c__collage figure').forEach(function(f){io.observe(f)});
+})();
+</script>
+</body>
+</html>
