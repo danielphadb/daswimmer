@@ -10,12 +10,13 @@ const path = require('path');
 const R = path.join(__dirname, '..');
 const LOGO = fs.readFileSync(path.join(__dirname, 'logo-header.svg.txt'), 'utf8');
 const WORT = fs.readFileSync(path.join(__dirname, 'logo-wort.svg.txt'), 'utf8');
-const V = 'v=34';
+const V = 'v=36';
 const PF = '<svg class="pfeil" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8"/></svg>';
 const PFAB = '<svg class="pfeil pfeil--ab" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8"/></svg>';
 const OVAL = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8"/></svg>';
-const SITE = 'https://daswimmer.vercel.app';
-const KONTAKT = 'Vermarktung UNIO, [Name Vertrieb UNIO einsetzen]<br>[Telefon prüfen], [E-Mail prüfen]';
+const SITE = 'https://daswimmer.unio.at';
+const KONTAKT = 'Vermarktung UNIO, Lara Jonas<br><a href="tel:+4367763945424">+43 677 63945424</a><br><a href="mailto:lara.jonas.ext@unio.at">lara.jonas.ext@unio.at</a>';
+const PERSON = '<div class="person"><img src="/assets/lp/img/lara-jonas.jpg" alt="Lara Jonas, Vermarktung UNIO" width="320" height="320" loading="lazy"><p>Lara Jonas<br>Vermarktung UNIO<br><a href="tel:+4367763945424">+43 677 63945424</a><br><a href="mailto:lara.jonas.ext@unio.at">lara.jonas.ext@unio.at</a></p></div>';
 const RD = 'Rendering, Symbolbild';
 const MB = 'Materialbeispiel, kein Foto aus dem Haus';
 const SB = 'Symbolbild, Visualisierung';
@@ -57,7 +58,7 @@ function kopf(aktiv, finderHier) {
 function fuss() {
   return `<footer class="fuss"><div class="wrap">
   <div class="fuss__oben g">
-    <p class="fuss__kontakt">Das Wimmer<br>Wimmergasse 20, 1050 Wien<br>${KONTAKT}</p>
+    <div class="fuss__kontakt"><p>Das Wimmer<br>Wimmergasse 20, 1050 Wien</p>${PERSON}</div>
     <nav class="fuss__nav" aria-label="Fußnavigation"><a href="/wohnungen">Alle Wohnungen</a><a href="/saniert">Saniert</a><a href="/unsaniert">Unsaniert</a><a href="/lage">Lage</a><a href="/das-projekt">Das Projekt</a><a href="/bautraeger">Bauträger</a></nav>
     <p class="fuss__bt"><a class="fuss__vph" href="/bautraeger"><img src="/assets/logo-vph.webp" alt="Ein Projekt der Venture Property Holding" width="1200" height="379" loading="lazy"></a><b>W20-Development GmbH</b>Ein Unternehmen der Venture Property Holding<br>Markgraf-Rüdiger-Straße 25/26, 1150 Wien</p>
   </div>
@@ -93,7 +94,7 @@ const FENSTER = `<div class="fenster" id="fenster" hidden role="dialog" aria-mod
       <p class="meldung" id="meldung" role="status"></p>
     </form>
     <div id="fenster-danke" hidden><p>Danke für Ihre Anfrage. Wir melden uns mit Verkaufsplan und ersten Infos zur Wohnung.</p></div>
-    <p class="fenster__kontakt">${KONTAKT}</p>
+    <div class="fenster__kontakt">${PERSON}</div>
   </div>
 </div>`;
 
@@ -266,18 +267,6 @@ const UMGEBUNG = [
   "nw": "Foto: Daniel-tbs, CC BY-SA 4.0, Wikimedia Commons",
   "datei": "Fußgängerzone_Mariahilfer_Straße_nach_Umbau_1.JPG",
   "autor": "Daniel-tbs",
-  "lizenz": "CC BY-SA 4.0",
-  "lurl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
- },
- {
-  "src": "/assets/lp/img/umgebung/margaretenplatz.jpg",
-  "w": 1280,
-  "h": 960,
-  "t": "Margaretenplatz",
-  "alt": "Häuserzeile am Margaretenplatz, Foto Skunk, CC BY-SA 4.0",
-  "nw": "Foto: Skunk, CC BY-SA 4.0, Wikimedia Commons",
-  "datei": "Margaretenplatz_3,_Vienna.jpg",
-  "autor": "Skunk",
   "lizenz": "CC BY-SA 4.0",
   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
  }
@@ -791,7 +780,7 @@ S.lage = {
       ${PUNKTE.map(([t], i) => `<div class="ziel" data-p="${i + 1}"><i>${i + 1}</i><span>${t}</span><b></b></div>`).join('')}
     </div>
   </div>
-  <div style="margin-top:clamp(72px,8vw,120px)">${reihe('Rund ums Haus.', 'Impressionen aus der Umgebung: Naschmarkt, Bacherpark, Wientalterrasse, Mariahilfer Straße und Margaretenplatz. Fotos von Wikimedia Commons, Urheber und Lizenz je Bild.', UMGEBUNG)}</div>
+  <div style="margin-top:clamp(72px,8vw,120px)">${reihe('Rund ums Haus.', 'Impressionen aus der Umgebung: Naschmarkt, Bacherpark, Wientalterrasse und Mariahilfer Straße. Fotos von Wikimedia Commons, Urheber und Lizenz je Bild.', UMGEBUNG)}</div>
 </div></section>
 
 ${stoerer(r('daecher'), 'Das Haus mit neuem Dachgeschoss in der Dachlandschaft von Margareten, Rendering', 2000, 1342, RD)}<section class="abschnitt dunkel"><div class="wrap">
