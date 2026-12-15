@@ -175,7 +175,7 @@ const NEBENKOSTEN = ['Kaufnebenkosten', 'Der Kaufpreis ist umsatzsteuerfrei. Daz
 
 const AUS = [
   ['Wohnen', [
-    ['Boden', 'Fischgrätparkett in Eiche mit Phase, natur, astfrei, gebürstet und geölt, vollflächig verklebt. Auch in Vorraum, Gang und Küche, sofern der Verkaufsplan dort keinen keramischen Belag vorsieht. Sockelleisten in Eiche, weiß geölt, ca. 6 cm hoch.'],
+    ['Boden', 'Fischgrätparkett in Eiche mit Phase, natur, gebürstet und geölt, vollflächig verklebt. Auch in Vorraum, Gang und Küche, sofern der Verkaufsplan dort keinen keramischen Belag vorsieht. Sockelleisten in Eiche, weiß geölt, ca. 6 cm hoch.'],
     ['Innentüren', 'Weiße Kassettentüren in Alt-Wiener Ausführung, gefederte Drücker in Messing matt.'],
     ['Wände und Decken', 'Gespachtelt und in Reinweiß oder Verkehrsweiß gestrichen. Deckenleisten, Deckenrosetten und Pendelleuchten auf Wunsch gegen Aufpreis.'],
     ['Fenster und Eingangstür', 'Holz-Aluminium-Fenster mit Dreifachverglasung und neue Wohnungseingangstür, in vielen Wohnungen bereits eingebaut. Den Stand je Wohnung zeigt der Wohnungsfinder.'],
@@ -184,7 +184,7 @@ const AUS = [
   ['Bad und Technik', [
     ['Bad', 'Großformatiges Feinsteinzeug in heller Zementoptik (Elfenbein), 60 × 60 cm, im Duschbereich raumhoch. Bodengleiche Dusche mit Linienentwässerung und Glasabtrennung, Badewanne sofern im Verkaufsplan vorgesehen. Anschluss für die Waschmaschine.'],
     ['Sanitär', 'Wand-WC spülrandlos mit Absenkautomatik, Waschtisch oder Doppelwaschtisch laut Verkaufsplan in Weiß, Einhebelmischer in Chrom, Handtuchheizkörper in Weiß.'],
-    ['Heizung', 'Gas-Brennwert-Kombitherme von Junkers oder Bosch in der Wohnung für Heizung und Warmwasser, vorbehaltlich behördlicher und haustechnischer Genehmigung. Die Gasleitungen sind bis zum Zähler erneuert. Weiße Plattenheizkörper, Raumthermostat mit Bedienung über das Smartphone.'],
+    ['Heizung', 'Gas-Brennwert-Kombitherme von Junkers oder Bosch in der Wohnung für Heizung und Warmwasser, vorbehaltlich behördlicher und haustechnischer Genehmigung. Die Gasleitungen sind bis zum Zähler erneuert. Weiße Plattenheizkörper.'],
     ['Elektro', 'Erneuerte Elektroinstallation, soweit möglich unter Putz, Wohnungs- und Medienverteiler unter Putz. Im Wohnbereich mindestens ein TV- und ein Datenanschluss. Schalterprogramm Gira E2 in Reinweiß, Video-Gegensprechanlage Legrand Classe 100 mit Türöffner, soweit mit dem bestehenden Gebäudesystem kompatibel, Rauchwarnmelder mit Langzeitbatterie.'],
     ['Lüftung', 'Mechanische Abluft in Bad und WC über Kamin oder in den Innenhof, mit Nachlauf oder Feuchtefühler, sofern keine ausreichende natürliche Lüftung vorhanden ist.'],
     ['Übergabe', 'Funktionsprüfung aller neuen Installationen, Reinigung, gemeinsame Übergabebegehung mit Protokoll sowie Fertigstellungsmeldung samt Prüfprotokollen und Produktunterlagen.']
@@ -272,7 +272,7 @@ const HAUS_REIHE = [
   { src: F('gang-bassena'), alt: 'Gang im 2. Stock mit Bassena und Fliesen', w: 1086, h: 1448, t: 'Gang mit Bassena' },
   { src: F('wohnungstuer'), alt: 'Weiße Wohnungseingangstür mit Kassetten', w: 1122, h: 1402, t: 'Wohnungstür' },
   { src: F('fenster'), alt: 'Fenster mit Blick auf die Gasse', w: 1122, h: 1402, t: 'Fenster' },
-  { src: F('innenhof'), alt: 'Innenhof mit Natursteinpflaster und Gräsern', w: 1086, h: 1448, t: 'Innenhof' },
+  { src: F('innenhof'), alt: 'Innenhof mit Gräsern', w: 1086, h: 1448, t: 'Innenhof' },
   { src: F('leuchte'), alt: 'Kugelleuchte im Hausflur', w: 1086, h: 1448, t: 'Licht im Hausflur' }
 ];
 const VISU_REIHE = [
@@ -381,7 +381,7 @@ S.index = {
 <section class="kapitel kapitel--eng"><div class="wrap">
   <h2 class="titel-b" data-zeilen>Das Wimmer im Überblick.</h2>
   <div class="ueberblick g">
-    ${[[F('innenhof-quer'), 'Innenhof mit Natursteinpflaster und Gräsern', 'Haus', ['Gründerzeit-Eckhaus von 1880', 'Ecke Wimmergasse und Stolberggasse', 'Allgemeinteile umfassend revitalisiert', 'Natursteinpflaster und Grünstreifen im Innenhof']],
+    ${[[F('innenhof-quer'), 'Innenhof mit Gräsern', 'Haus', ['Gründerzeit-Eckhaus von 1880', 'Ecke Wimmergasse und Stolberggasse', 'Allgemeinteile umfassend revitalisiert', 'Grünstreifen im Innenhof']],
        ['/assets/lp/img/saniert-ecke.jpg', 'Eckzimmer saniert und leer, Symbolbild', 'Wohnungen', ['19 Altbau-Wohnungen, ca. 23 bis 77 m²', 'Saniert oder unsaniert, zwei Preise', 'Raumhöhe rund 3 m', 'Leitungen bis zur Wohnungstür erneuert']],
        [r('dach-neu'), 'Das neue Dachgeschoss, Rendering', 'Dachgeschoss', ['Drei baubewilligte Ebenen', 'Ca. 713 m² bewilligte gewichtete Nutzfläche', 'Als Gesamtprojekt, Preis auf Anfrage']],
        [F('fassade-winter'), 'Das Eckhaus an der Wimmergasse und Stolberggasse', 'Lage', ['Margareten, 1050 Wien', 'Buslinien 12A und 59A, 3 Min', 'Künftige U2-Station in wenigen Gehminuten', 'Naschmarkt, 10 Min']]].map(([src, alt, t, li]) => `<div class="ueberblick__el" data-rv>${bild(src, alt, 2000, 1333)}<h3>${t}</h3><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}
@@ -483,10 +483,10 @@ ${stoerer(F('fassade-winter'), 'Das Eckhaus Wimmergasse 20', 1447, 1087, '')}<se
     </div>
     <div class="dazu__liste" data-rv>
       <p class="dazu__basis">In beiden Varianten: Leitungen bis zur Wohnungstür, in vielen Wohnungen bereits neue Holz-Aluminium-Fenster mit Dreifachverglasung und Wohnungseingangstür, Stand je Wohnung im Wohnungsfinder. Unsaniert planen Sie alles Weitere selbst, saniert kommt hinzu:</p>
-      <div class="dazu__el"><span>01</span><div><small>Boden</small><b>Fischgrät in Eiche</b><p>Natur, astfrei, mit Phase, gebürstet und geölt. Auch in Vorraum, Gang und Küche, sofern der Verkaufsplan dort keinen keramischen Belag vorsieht.</p></div></div>
+      <div class="dazu__el"><span>01</span><div><small>Boden</small><b>Fischgrät in Eiche</b><p>Natur, mit Phase, gebürstet und geölt. Auch in Vorraum, Gang und Küche, sofern der Verkaufsplan dort keinen keramischen Belag vorsieht.</p></div></div>
       <div class="dazu__el"><span>02</span><div><small>Bad</small><b>Feinsteinzeug und bodengleiche Dusche</b><p>Helle Zementoptik in Elfenbein, im Duschbereich raumhoch. Glasabtrennung, Wand-WC, Handtuchheizkörper, Waschtisch oder Doppelwaschtisch und Badewanne sofern im Verkaufsplan vorgesehen.</p></div></div>
       <div class="dazu__el"><span>03</span><div><small>Innentüren</small><b>Kassettentüren im Alt-Wiener Stil</b><p>Weiß, Drücker in Messing matt.</p></div></div>
-      <div class="dazu__el"><span>04</span><div><small>Heizung</small><b>Eigene Gas-Brennwerttherme</b><p>Gasleitungen bis zum Zähler erneuert. Weiße Plattenheizkörper, Raumthermostat mit Bedienung über das Smartphone. Vorbehaltlich behördlicher und haustechnischer Genehmigung.</p></div></div>
+      <div class="dazu__el"><span>04</span><div><small>Heizung</small><b>Eigene Gas-Brennwerttherme</b><p>Gasleitungen bis zum Zähler erneuert. Weiße Plattenheizkörper. Vorbehaltlich behördlicher und haustechnischer Genehmigung.</p></div></div>
       <div class="dazu__el"><span>05</span><div><small>Elektro</small><b>Neue Elektroinstallation</b><p>Schalterprogramm Gira E2 in Reinweiß, Video-Gegensprechanlage Legrand Classe 100 soweit mit dem Gebäudesystem kompatibel, Rauchwarnmelder.</p></div></div>
       <div class="dazu__el"><span>06</span><div><small>Küche</small><b>Alle Anschlüsse</b><p>Für Kochfeld, Backrohr, Geschirrspüler, Kühlschrank und Dunstabzug. Die Einbauküche ist nicht enthalten.</p></div></div>
       <div class="dazu__el"><span>07</span><div><small>Wände und Decken</small><b>Gespachtelt und gestrichen</b><p>Reinweiß oder Verkehrsweiß. Deckenleisten und Rosetten auf Wunsch gegen Aufpreis.</p></div></div>
@@ -529,10 +529,10 @@ const LP = {
     auf: { stil: 'klassik', titel: 'Vom Bestand zur fertigen Wohnung.', hinweis: 'Links Fotos der Wohnungen im Ist-Zustand, rechts Symbolbilder, wie es aussehen könnte. Möblierung nicht enthalten, Deckenleisten und Rosetten laut Bau- und Ausstattungsbeschreibung gegen Aufpreis.' },
     wort: 'Schlüssel-<br>fertig.', wortUnter: 'Was in der sanierten Wohnung enthalten ist, laut Bau- und Ausstattungsbeschreibung.',
     akk: [
-      ['Fischgrätparkett in Eiche', 'Eiche im Fischgrät mit Phase, natur, astfrei, gebürstet und geölt, vollflächig verklebt. Auch in Vorraum, Gang und Küche, sofern der Verkaufsplan dort keinen keramischen Belag vorsieht. Sockelleisten in Eiche, weiß geölt, ca. 6 cm hoch.'],
+      ['Fischgrätparkett in Eiche', 'Eiche im Fischgrät mit Phase, natur, gebürstet und geölt, vollflächig verklebt. Auch in Vorraum, Gang und Küche, sofern der Verkaufsplan dort keinen keramischen Belag vorsieht. Sockelleisten in Eiche, weiß geölt, ca. 6 cm hoch.'],
       ['Bad mit bodengleicher Dusche', 'Großformatiges Feinsteinzeug in heller Zementoptik (Elfenbein), 60 × 60 cm, im Duschbereich raumhoch verfliest. Bodengleiche Dusche mit Linienentwässerung und Glasabtrennung, Badewanne sofern im Verkaufsplan vorgesehen. Waschtisch oder Doppelwaschtisch laut Verkaufsplan, Wand-WC spülrandlos, Handtuchheizkörper, Armaturen in Chrom, Anschluss für die Waschmaschine. Mechanische Abluft, wo keine ausreichende natürliche Lüftung vorhanden ist.'],
       ['Kassettentüren im Alt-Wiener Stil', 'Weiße Innentüren in Alt-Wiener Ausführung, gefederte Drücker in Messing matt.'],
-      ['Eigene Therme, Radiatoren', 'Gas-Brennwert-Kombitherme von Junkers oder Bosch in der Wohnung für Heizung und Warmwasser, vorbehaltlich behördlicher und haustechnischer Genehmigung. Die Gasleitungen sind bis zum Zähler erneuert. Weiße Plattenheizkörper, zentrales Raumthermostat mit Bedienung über das Smartphone.'],
+      ['Eigene Therme, Radiatoren', 'Gas-Brennwert-Kombitherme von Junkers oder Bosch in der Wohnung für Heizung und Warmwasser, vorbehaltlich behördlicher und haustechnischer Genehmigung. Die Gasleitungen sind bis zum Zähler erneuert. Weiße Plattenheizkörper.'],
       ['Elektro, Licht und Sicherheit', 'Erneuerte Elektroinstallation, soweit möglich unter Putz, im Wohnbereich mindestens ein TV- und ein Datenanschluss. Schalterprogramm Gira E2 in Reinweiß, Video-Gegensprechanlage Legrand Classe 100 mit Türöffner, soweit mit dem bestehenden Gebäudesystem kompatibel, Rauchwarnmelder mit Langzeitbatterie.'],
       ['Küche', 'Wasser- und Abwasseranschluss für Spüle und Geschirrspüler, Elektroanschlüsse für Kochfeld, Backrohr, Geschirrspüler, Kühlschrank und Dunstabzug. Die Einbauküche selbst ist nicht enthalten.'],
       ['Wände und Decken', 'Gespachtelt und in Reinweiß oder Verkehrsweiß gestrichen. Deckenleisten, Deckenrosetten und Pendelleuchten auf Wunsch gegen Aufpreis.'],
@@ -543,7 +543,7 @@ const LP = {
     quelle: 'Richtprodukte oder gleichwertig, maßgeblich ist der Kaufvertrag.',
     stilTitel: 'So kann es<br>aussehen.', stilText: 'Symbolbilder, damit Sie sich die Räume besser vorstellen können: drei Einrichtungsideen für dieselben Räume, als Visualisierung auf Basis echter Fotos der leeren Wohnungen. Möblierung und Einrichtung sind nicht im Kaufpreis enthalten.',
     material: { h2: 'Die Materialien.', p: 'Was in jeder sanierten Wohnung verbaut wird, laut Bau- und Ausstattungsbeschreibung. Die Bilder zeigen Look and Feel der Materialien, die Bemusterung erfolgt mit dem Bauträger.', liste: [
-      { src: '/assets/lp/img/material/parkett.jpg', alt: 'Eichenparkett im Fischgrät, gebürstet und geölt, Materialbeispiel', t: 'Fischgrät in Eiche', code: 'Boden', p: 'Natur, astfrei, mit Phase, gebürstet und geölt. Sockelleisten in Eiche, weiß geölt.', nw: MB },
+      { src: '/assets/lp/img/material/parkett.jpg', alt: 'Eichenparkett im Fischgrät, gebürstet und geölt, Materialbeispiel', t: 'Fischgrät in Eiche', code: 'Boden', p: 'Natur, mit Phase, gebürstet und geölt. Sockelleisten in Eiche, weiß geölt.', nw: MB },
       { src: '/assets/lp/img/material/bad.jpg', alt: 'Bad mit großformatigem Feinsteinzeug in Zementoptik und bodengleicher Dusche, Materialbeispiel', t: 'Feinsteinzeug, Zementoptik', code: 'Bad', p: 'Großformatig, helle Zementoptik in Elfenbein, im Duschbereich raumhoch. Bodengleiche Dusche mit Glasabtrennung, Armaturen in Chrom.', nw: MB },
       { src: '/assets/lp/img/material/tuer-ausschnitt.jpg', alt: 'Weiße Kassettentür im Alt-Wiener Stil mit Drücker in Messing matt, Materialbeispiel', t: 'Kassettentür', code: 'Innentüren', p: 'Weiß, in Alt-Wiener Ausführung, Drücker in Messing matt.', nw: MB }
     ] },
@@ -663,7 +663,7 @@ const ALLG = [
   ['Fassade und Gebäudehülle', 'Instandsetzung schadhafter Fassadenflächen; Verblechungen, Gesimse, Fassadenprofile und Fensterverdachungen überarbeitet bzw. ergänzt; Wärmedämmung in vorgesehenen Bereichen hergestellt.'],
   ['Fenster, Türen und Zugänge', 'Holz-Aluminium-Fenster mit Dreifachverglasung in vielen leerstehenden Wohnungen; Sanierung erhaltener Bestandsfenster und Stiegenhaustüren; Schacht- und Eingangstüren adaptiert; Eingangstor und Hoftor erneuert.'],
   ['Kanal und Entwässerung', 'Kanalleitungen im Hof- und Einfahrtsbereich samt Schächten, Regensinkkästen, Hofabläufen und Gullyvorbereitungen hergestellt bzw. angepasst; Innenhofentwässerung fachgerecht angeschlossen.'],
-  ['Innenhof und Loggien', 'Gefälleausbildung zur Oberflächenentwässerung; neuer Bodenaufbau; Natursteinpflaster; Grünstreifen, Pflanzbereiche und erforderliche Abgrenzungen hergestellt bzw. adaptiert. Loggien bei Top 5, 12, 19 und 26.'],
+  ['Innenhof und Loggien', 'Gefälleausbildung zur Oberflächenentwässerung; neuer Bodenaufbau; Grünstreifen, Pflanzbereiche und erforderliche Abgrenzungen hergestellt bzw. adaptiert. Loggien bei Top 5, 12, 19 und 26.'],
   ['Müllraum und Nebenflächen', 'Müllraum im Einfahrtsbereich baulich hergestellt: Bodenaufbau, Durchbrüche, Abmauerungen, Putz, Malerei, Brandschutztüre und Entlüftung über Bestand bzw. mechanisch.'],
   ['Stiegenhaus und Gänge', 'Putz-, Spachtel- und Malerarbeiten; Stuck-, Sockel- und Wandanschlüsse überarbeitet; neuer Bodenaufbau und Fliesenbeläge; Fußabstreifer; abgehängte Decken, Leitungsführung und Revisionsöffnungen hergestellt.'],
   ['Elektro und Beleuchtung', 'Elektroinstallation der Allgemeinbereiche erneuert bzw. adaptiert; Stiegenhaus- und Hofbeleuchtung samt Leitungsführungen hergestellt.']
