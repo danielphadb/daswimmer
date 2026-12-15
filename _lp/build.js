@@ -10,7 +10,7 @@ const path = require('path');
 const R = path.join(__dirname, '..');
 const LOGO = fs.readFileSync(path.join(__dirname, 'logo-header.svg.txt'), 'utf8');
 const WORT = fs.readFileSync(path.join(__dirname, 'logo-wort.svg.txt'), 'utf8');
-const V = 'v=38';
+const V = 'v=39';
 const PF = '<svg class="pfeil" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8"/></svg>';
 const PFAB = '<svg class="pfeil pfeil--ab" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8"/></svg>';
 const OVAL = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8"/></svg>';
