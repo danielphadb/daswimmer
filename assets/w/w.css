@@ -950,3 +950,14 @@ p,li,dd{text-wrap:pretty}
 
 /* Nebenkostenhinweis im Anfragefenster */
 .fenster__neben{margin:-18px 0 28px;color:var(--grau)}
+
+/* Bildreihe Blatt: Dokumentseiten hochformatig, lesbar, Klick öffnet groß */
+.bildreihe--blatt{margin-top:clamp(56px,6vw,96px)}
+.bildreihe--blatt .bildreihe__f{height:auto;width:clamp(300px,40vw,620px);aspect-ratio:auto !important}
+.bildreihe--blatt .bildreihe__gross{display:block;cursor:zoom-in}
+.bildreihe--blatt .bildreihe__f img{flex:none;height:auto;aspect-ratio:1400/1980;object-fit:contain;background:#fff;box-shadow:0 0 0 1px var(--linie)}
+.bildreihe--blatt .bildreihe__f figcaption{min-height:0}
+@media (max-width:760px){
+  .bildreihe--blatt .bildreihe__f{width:84vw}
+  .bildreihe--blatt .bildreihe__f img{height:auto}
+}

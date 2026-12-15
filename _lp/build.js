@@ -184,7 +184,7 @@ const AUS = [
   ['Bad und Technik', [
     ['Bad', 'Großformatiges Feinsteinzeug in heller Zementoptik (Elfenbein), 60 × 60 cm, im Duschbereich raumhoch. Bodengleiche Dusche mit Linienentwässerung und Glasabtrennung, Badewanne sofern im Verkaufsplan vorgesehen. Anschluss für die Waschmaschine.'],
     ['Sanitär', 'Wand-WC spülrandlos mit Absenkautomatik, Waschtisch oder Doppelwaschtisch laut Verkaufsplan in Weiß, Einhebelmischer in Chrom, Handtuchheizkörper in Weiß.'],
-    ['Heizung', 'Gas-Brennwert-Kombitherme von Junkers oder Bosch in der Wohnung für Heizung und Warmwasser, vorbehaltlich behördlicher und haustechnischer Genehmigung. Weiße Plattenheizkörper, Raumthermostat mit Bedienung über das Smartphone.'],
+    ['Heizung', 'Gas-Brennwert-Kombitherme von Junkers oder Bosch in der Wohnung für Heizung und Warmwasser, vorbehaltlich behördlicher und haustechnischer Genehmigung. Die Gasleitungen sind bis zum Zähler erneuert. Weiße Plattenheizkörper, Raumthermostat mit Bedienung über das Smartphone.'],
     ['Elektro', 'Erneuerte Elektroinstallation, soweit möglich unter Putz, Wohnungs- und Medienverteiler unter Putz. Im Wohnbereich mindestens ein TV- und ein Datenanschluss. Schalterprogramm Gira E2 in Reinweiß, Video-Gegensprechanlage Legrand Classe 100 mit Türöffner, soweit mit dem bestehenden Gebäudesystem kompatibel, Rauchwarnmelder mit Langzeitbatterie.'],
     ['Lüftung', 'Mechanische Abluft in Bad und WC über Kamin oder in den Innenhof, mit Nachlauf oder Feuchtefühler, sofern keine ausreichende natürliche Lüftung vorhanden ist.'],
     ['Übergabe', 'Funktionsprüfung aller neuen Installationen, Reinigung, gemeinsame Übergabebegehung mit Protokoll sowie Fertigstellungsmeldung samt Prüfprotokollen und Produktunterlagen.']
@@ -225,7 +225,7 @@ function reihe(kopf, text, bilder, hoch, art) {
   return `<div class="bildreihe${hoch ? ' bildreihe--hoch' : ''}${art ? ' bildreihe--' + art : ''}" data-reihe>
     <div class="bildreihe__kopf"><div><h3 data-zeilen>${kopf}</h3>${text ? `<p data-rv>${text}</p>` : ''}</div>
       <div class="bildreihe__nav"><button type="button" class="bildreihe__btn" data-reihe-zurueck aria-label="Vorheriges Bild"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button><span class="bildreihe__zahl"><span data-reihe-nr>01</span> / ${n}</span><button type="button" class="bildreihe__btn" data-reihe-vor aria-label="Nächstes Bild"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div></div>
-    <div class="bildreihe__spur" tabindex="0" aria-label="Bilder, seitlich blättern">${bilder.map(b => `<figure class="bildreihe__f" style="aspect-ratio:${b.w}/${b.h}"><img src="${b.src}" alt="${b.alt}" width="${b.w}" height="${b.h}" loading="lazy"><figcaption><b>${b.t}</b>${b.nw || ''}</figcaption></figure>`).join('')}</div>
+    <div class="bildreihe__spur" tabindex="0" aria-label="Bilder, seitlich blättern">${bilder.map(b => `<figure class="bildreihe__f" style="aspect-ratio:${b.w}/${b.h}">${b.href ? `<a class="bildreihe__gross" href="${b.href}" target="_blank" rel="noopener">` : ''}<img src="${b.src}" alt="${b.alt}" width="${b.w}" height="${b.h}" loading="lazy">${b.href ? '</a>' : ''}<figcaption><b>${b.t}</b>${b.nw || ''}</figcaption></figure>`).join('')}</div>
   </div>`;
 }
 const UMGEBUNG = [
@@ -280,6 +280,8 @@ const VISU_REIHE = [
   { src: '/assets/lp/img/saniert-zimmer.jpg', alt: 'Zimmer mit zwei Fenstern, saniert und leer, Symbolbild', w: 1600, h: 1200, t: 'Zimmer mit zwei Fenstern', nw: 'Symbolbild' },
   { src: '/assets/lp/img/saniert-durchbruch.jpg', alt: 'Zwei verbundene Räume, saniert und leer, Symbolbild', w: 1600, h: 1200, t: 'Zwei Räume, ein Durchgang', nw: 'Symbolbild' }
 ];
+/* Bau- und Ausstattungsbeschreibung aus dem Käuferdatenraum, ohne Deckblatt (Entwurfsvermerk) */
+const BAB_SEITEN = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => { const f = '/assets/bab/seite-' + String(i).padStart(2, '0') + '.webp'; return { src: f, href: f, alt: 'Bau- und Ausstattungsbeschreibung, Seite ' + i, w: 1400, h: 1980, t: 'Seite ' + i }; });
 const DG_SEITEN = [1, 2, 3, 4, 5, 6, 7].map(i => ({ src: '/assets/dg-teaser/seite-0' + i + '.webp', alt: 'Broschüre Dachgeschoss, Seite ' + i, w: 1800, h: 1273, t: 'Seite ' + i + ' von 7' }));
 function stoerer(src, alt, w, h, nw) {
   return `<section class="stoerer" data-stoerer><img src="${src}" alt="${alt}" width="${w}" height="${h}" loading="lazy"><span class="nachweis">${nw}</span></section>
@@ -407,7 +409,7 @@ ${stoerer(F('fliesen'), 'Fliesen im Gang mit Ornament und Bordüre', 1448, 1086,
   ${tueren(null)}
 </div></section>
 
-<section class="satz"><div class="wrap">
+<section class="satz" id="satz"><div class="wrap">
   <p class="satz__zeile">Ich suche eine Wohnung mit <button type="button" data-satz-zimmer="1">1 Zimmer</button>, <button type="button" data-satz-zimmer="2">2 Zimmern</button> <span class="satz__oder">oder</span> <button type="button" data-satz-zimmer="3">3 Zimmern</button>, <button type="button" data-satz-zustand="s">saniert</button> <span class="satz__oder">oder</span> <span style="white-space:nowrap"><button type="button" data-satz-zustand="u">unsaniert</button>.</span></p>
   <div class="satz__fuss"><p class="satz__ergebnis" id="satz-ergebnis" aria-live="polite"></p><a class="knopf knopf--voll" id="satz-link" href="/wohnungen#finder">Passende Wohnungen ansehen ${PF}</a></div>
 </div></section>
@@ -484,7 +486,7 @@ ${stoerer(F('fassade-winter'), 'Das Eckhaus Wimmergasse 20', 1447, 1087, '')}<se
       <div class="dazu__el"><span>01</span><div><small>Boden</small><b>Fischgrät in Eiche</b><p>Natur, astfrei, mit Phase, gebürstet und geölt. Auch in Vorraum, Gang und Küche, sofern der Verkaufsplan dort keinen keramischen Belag vorsieht.</p></div></div>
       <div class="dazu__el"><span>02</span><div><small>Bad</small><b>Feinsteinzeug und bodengleiche Dusche</b><p>Helle Zementoptik in Elfenbein, im Duschbereich raumhoch. Glasabtrennung, Wand-WC, Handtuchheizkörper, Waschtisch oder Doppelwaschtisch und Badewanne sofern im Verkaufsplan vorgesehen.</p></div></div>
       <div class="dazu__el"><span>03</span><div><small>Innentüren</small><b>Kassettentüren im Alt-Wiener Stil</b><p>Weiß, Drücker in Messing matt.</p></div></div>
-      <div class="dazu__el"><span>04</span><div><small>Heizung</small><b>Eigene Gas-Brennwerttherme</b><p>Weiße Plattenheizkörper, Raumthermostat mit Bedienung über das Smartphone. Vorbehaltlich behördlicher und haustechnischer Genehmigung.</p></div></div>
+      <div class="dazu__el"><span>04</span><div><small>Heizung</small><b>Eigene Gas-Brennwerttherme</b><p>Gasleitungen bis zum Zähler erneuert. Weiße Plattenheizkörper, Raumthermostat mit Bedienung über das Smartphone. Vorbehaltlich behördlicher und haustechnischer Genehmigung.</p></div></div>
       <div class="dazu__el"><span>05</span><div><small>Elektro</small><b>Neue Elektroinstallation</b><p>Schalterprogramm Gira E2 in Reinweiß, Video-Gegensprechanlage Legrand Classe 100 soweit mit dem Gebäudesystem kompatibel, Rauchwarnmelder.</p></div></div>
       <div class="dazu__el"><span>06</span><div><small>Küche</small><b>Alle Anschlüsse</b><p>Für Kochfeld, Backrohr, Geschirrspüler, Kühlschrank und Dunstabzug. Die Einbauküche ist nicht enthalten.</p></div></div>
       <div class="dazu__el"><span>07</span><div><small>Wände und Decken</small><b>Gespachtelt und gestrichen</b><p>Reinweiß oder Verkehrsweiß. Deckenleisten und Rosetten auf Wunsch gegen Aufpreis.</p></div></div>
@@ -530,7 +532,7 @@ const LP = {
       ['Fischgrätparkett in Eiche', 'Eiche im Fischgrät mit Phase, natur, astfrei, gebürstet und geölt, vollflächig verklebt. Auch in Vorraum, Gang und Küche, sofern der Verkaufsplan dort keinen keramischen Belag vorsieht. Sockelleisten in Eiche, weiß geölt, ca. 6 cm hoch.'],
       ['Bad mit bodengleicher Dusche', 'Großformatiges Feinsteinzeug in heller Zementoptik (Elfenbein), 60 × 60 cm, im Duschbereich raumhoch verfliest. Bodengleiche Dusche mit Linienentwässerung und Glasabtrennung, Badewanne sofern im Verkaufsplan vorgesehen. Waschtisch oder Doppelwaschtisch laut Verkaufsplan, Wand-WC spülrandlos, Handtuchheizkörper, Armaturen in Chrom, Anschluss für die Waschmaschine. Mechanische Abluft, wo keine ausreichende natürliche Lüftung vorhanden ist.'],
       ['Kassettentüren im Alt-Wiener Stil', 'Weiße Innentüren in Alt-Wiener Ausführung, gefederte Drücker in Messing matt.'],
-      ['Eigene Therme, Radiatoren', 'Gas-Brennwert-Kombitherme von Junkers oder Bosch in der Wohnung für Heizung und Warmwasser, vorbehaltlich behördlicher und haustechnischer Genehmigung. Weiße Plattenheizkörper, zentrales Raumthermostat mit Bedienung über das Smartphone.'],
+      ['Eigene Therme, Radiatoren', 'Gas-Brennwert-Kombitherme von Junkers oder Bosch in der Wohnung für Heizung und Warmwasser, vorbehaltlich behördlicher und haustechnischer Genehmigung. Die Gasleitungen sind bis zum Zähler erneuert. Weiße Plattenheizkörper, zentrales Raumthermostat mit Bedienung über das Smartphone.'],
       ['Elektro, Licht und Sicherheit', 'Erneuerte Elektroinstallation, soweit möglich unter Putz, im Wohnbereich mindestens ein TV- und ein Datenanschluss. Schalterprogramm Gira E2 in Reinweiß, Video-Gegensprechanlage Legrand Classe 100 mit Türöffner, soweit mit dem bestehenden Gebäudesystem kompatibel, Rauchwarnmelder mit Langzeitbatterie.'],
       ['Küche', 'Wasser- und Abwasseranschluss für Spüle und Geschirrspüler, Elektroanschlüsse für Kochfeld, Backrohr, Geschirrspüler, Kühlschrank und Dunstabzug. Die Einbauküche selbst ist nicht enthalten.'],
       ['Wände und Decken', 'Gespachtelt und in Reinweiß oder Verkehrsweiß gestrichen. Deckenleisten, Deckenrosetten und Pendelleuchten auf Wunsch gegen Aufpreis.'],
@@ -562,7 +564,7 @@ const LP = {
       ['Fenster', 'Holz-Aluminium-Fenster mit Dreifachverglasung sind in vielen Wohnungen bereits eingebaut. Den Stand je Wohnung zeigt der Wohnungsfinder.'],
       ['Wohnungseingangstür', 'In vielen Wohnungen ist die Wohnungseingangstür bereits erneuert, den Stand je Wohnung zeigt der Wohnungsfinder.'],
       ['Leitungen bis zur Wohnungstür', 'Wasser, Strom, Internet, Kanal und Gegensprechanlage sind bis zur Wohnungstür erneuert. Dahinter beginnt Ihr Projekt.'],
-      ['Gas und Kamine', 'Gasanschluss je Wohnung, eine Brennwerttherme ist möglich. Laut Kaminplan ist den Wohnungen ein Bestandskamin für die Therme zugeordnet, den Sie auf eigene Kosten anschließen.'],
+      ['Gas und Kamine', 'Gasanschluss je Wohnung, die Gasleitungen sind bis zum Zähler erneuert. Eine Brennwerttherme ist möglich. Laut Kaminplan ist den Wohnungen ein Bestandskamin für die Therme zugeordnet, den Sie auf eigene Kosten anschließen.'],
       ['Grundriss und Bad', 'Die Architektur hat erste Überlegungen zur Planung von Bad und WC angestellt. Den Verkaufsplan sehen Sie im Wohnungsfinder.'],
       ['Das Haus', 'Fassade, Stiegenhaus, Gänge und Innenhof hat der Bauträger bereits saniert.'],
       ['Umbau und Behörde', 'Ihre Sanierung reichen Sie über eine Bauanzeige ein. Bauanzeigen und Fertigstellungsanzeigen laufen bis zur Fertigstellung des Dachgeschosses, längstens bis 31.12.2032, über Buschina & Partner. Die statische Abnahme erfolgt durch einen Prüfingenieur. Alle Baumaßnahmen sind bis 30.06.2029 abzuschließen, die Fertigstellungsanzeige folgt binnen sechs Monaten. Erneuern Sie den Stromzähler, kommt er an den vorgesehenen Zählerplatz im Keller. Details regelt der Kaufvertrag.'],
@@ -620,6 +622,7 @@ ${band(L.band, '#finder')}
 
 <section class="abschnitt"><div class="wrap">
   ${L.v === 's' ? reihe('So wird übergeben.', 'Drei Räume nach der Bau- und Ausstattungsbeschreibung, saniert und ohne Möbel. Symbolbilder.', VISU_REIHE) : ''}
+  ${L.v === 's' ? reihe('Die Ausstattung<br>zum Durchblättern.', 'Die Bau- und Ausstattungsbeschreibung der schlüsselfertigen Sanierung, Seite für Seite. Ein Klick öffnet die Seite in voller Größe.', BAB_SEITEN, false, 'blatt') : ''}
   ${reihe('Das Haus.', 'Hausflur, Stiegenhaus, Gänge und Innenhof.', HAUS_REIHE, true)}
 </div></section>
 
@@ -774,8 +777,8 @@ ${abschluss('Jetzt die passende<br>Wohnung finden.', 'Saniert oder unsaniert, je
 S.lage = {
   title: 'Lage: Margareten, 1050 Wien | Das Wimmer',
   desc: 'Bestens angebunden, mitten im Leben: Das Wimmer in Margareten. Buslinien, U4 und die künftige U2-Station in wenigen Gehminuten, Naschmarkt und Hauptbahnhof in der Nähe.',
-  og: r('luftbild'), preload: r('luftbild'), aktiv: '/lage', held: true,
-  body: `${held({ bilder: [[r('luftbild'), 'Das Eckhaus und die Dächer von Margareten von oben, Rendering', RD]], h1: ['Bestens angebunden.', 'Mitten im Leben.'],
+  og: F('lage-drohne'), preload: F('lage-drohne'), aktiv: '/lage', held: true,
+  body: `${held({ bilder: [[F('lage-drohne'), 'Blick über die Dächer von Margareten bis zum Wienerwald', '']], h1: ['Bestens angebunden.', 'Mitten im Leben.'],
     seite: `Margareten, Ecke Wimmergasse und Stolberggasse, zwischen Naschmarkt und Hauptbahnhof.<br><a class="textlink" href="#wege">Wege ansehen ${PFAB}</a>` })}
 
 <section class="abschnitt" id="wege"><div class="wrap">
@@ -793,7 +796,7 @@ S.lage = {
   <div style="margin-top:clamp(72px,8vw,120px)">${reihe('Rund ums Haus.', 'Impressionen aus der Umgebung: Naschmarkt, Bacherpark und Wientalterrasse.', UMGEBUNG.map(u => Object.assign({}, u, { nw: '' })))}</div>
 </div></section>
 
-${stoerer(r('daecher'), 'Das Haus mit neuem Dachgeschoss in der Dachlandschaft von Margareten, Rendering', 2000, 1342, RD)}<section class="abschnitt dunkel"><div class="wrap">
+${stoerer(r('luftbild'), 'Das Eckhaus und die Dächer von Margareten von oben, Rendering', 2000, 1333, RD)}<section class="abschnitt dunkel"><div class="wrap">
   ${nr(2)}
   <div class="g" style="align-items:end;row-gap:40px">
     <div class="zahl" style="grid-column:1/7" data-rv><b>2030</b><span>soll die Verlängerung der U2 bis zum Matzleinsdorfer Platz in Betrieb gehen.</span></div>
@@ -852,7 +855,7 @@ S.bautraeger = {
 ${stoerer(F('fassade-sommer'), 'Das Eckhaus Wimmergasse und Stolberggasse', 1447, 1087, '')}<section class="abschnitt"><div class="wrap">
   ${nr(2)}
   ${kopfteil('Dachgeschosse sind<br>bekanntes Terrain.', 'Eine Auswahl aus dem Portfolio der Unternehmensgruppe in Wien und Tschechien.')}
-  <div class="liste" data-rv>${[['Märzstraße 135', 'Dachgeschossausbau', '1.000 m²'], ['Schönbrunner Straße 219', 'Dachgeschossausbau', '1.700 m²'], ['Wallrißstraße 10', 'Neubau', '380 m²'], ['Veslarska 207', 'Neubau', '760 m²']].map(([a, b, c]) => `<div class="liste__z"><b>${a}</b><span>${b}</span><em>${c}</em></div>`).join('')}</div>
+  <div class="liste" data-rv>${[['Märzstraße 135', 'Dachgeschossausbau', '350 m²'], ['Schönbrunner Straße 219', 'Dachgeschossausbau', '450 m²'], ['Wallrißstraße 10', 'Neubau', '380 m²'], ['Paul-Ehrlich-Gasse 4', 'Projektentwicklung', '920 m²']].map(([a, b, c]) => `<div class="liste__z"><b>${a}</b><span>${b}</span><em>${c}</em></div>`).join('')}</div>
 </div></section>
 
 <section class="abschnitt abschnitt--eng"><div class="wrap">
