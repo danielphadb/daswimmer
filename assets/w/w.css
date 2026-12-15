@@ -935,9 +935,18 @@ p,li,dd{text-wrap:pretty}
 .bildreihe__f figcaption{padding-top:12px;font-size:13px;line-height:1.45;color:var(--grau);width:0;min-width:100%;min-height:58px}
 .bildreihe__f figcaption b{display:block;font-weight:400;color:var(--ink)}
 .bildreihe--hoch .bildreihe__f{height:clamp(320px,38vw,600px)}
+.bildreihe--buch{margin-bottom:clamp(32px,4vw,56px)}
+.bildreihe--buch .bildreihe__f{height:auto;width:100%;aspect-ratio:auto !important}
+.bildreihe--buch .bildreihe__f img{flex:none;height:auto;aspect-ratio:1800/1273;object-fit:contain;box-shadow:0 1px 0 var(--linie)}
+.bildreihe--buch .bildreihe__f figcaption{min-height:0}
 @media (max-width:760px){
   .bildreihe__kopf{flex-direction:column;align-items:flex-start}
   .bildreihe__f,.bildreihe--hoch .bildreihe__f{aspect-ratio:auto !important;height:auto;width:80vw}
   .bildreihe__f img{flex:none;height:60vw}
+  .bildreihe--buch .bildreihe__f{width:100%}
+  .bildreihe--buch .bildreihe__f img{height:auto}
   .bildreihe__spur{gap:12px;margin-right:calc(var(--rand) * -1)}
 }
+
+/* Nebenkostenhinweis im Anfragefenster */
+.fenster__neben{margin:-18px 0 28px;color:var(--grau)}

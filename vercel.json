@@ -6,14 +6,37 @@
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/(.*).html",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/startseite-v2",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/saniert-v2",
+      "destination": "/saniert",
+      "permanent": false
+    },
+    {
+      "source": "/unsaniert-v2",
+      "destination": "/unsaniert",
+      "permanent": false
     }
   ]
 }

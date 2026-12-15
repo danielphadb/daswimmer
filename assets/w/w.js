@@ -14,13 +14,13 @@
   var EBENEN = ['EG', '1. OG', '2. OG', '3. OG'];
   var LEIST = {
     s: { text: 'Schlüsselfertig nach Bau- und Ausstattungsbeschreibung.', liste: ['Fischgrätparkett in Eiche', 'Bad mit bodengleicher Dusche', 'Kassettentüren im Alt-Wiener Stil', 'Eigene Gas-Brennwerttherme'], href: '/saniert' },
-    u: { text: 'Übernahme im Bestand, den Ausbau planen Sie selbst.', liste: ['FENSTER', 'Leitungen bis zur Wohnungstür', 'Gasanschluss und freie Kamine', 'Boden, Bad und Küche nach Ihren Plänen'], href: '/unsaniert' }
+    u: { text: 'Übernahme im Bestand, den Ausbau planen Sie selbst.', liste: ['FENSTER', 'Leitungen bis zur Wohnungstür', 'Gasanschluss und Kamin je Wohnung', 'Boden, Bad und Küche nach Ihren Plänen'], href: '/unsaniert' }
   };
   var q = new URLSearchParams(location.search);
 
   function euro(n) { return '€ ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   function qm(n) { return n.toFixed(2).replace('.', ',') + ' m²'; }
-  function pr(t) { return t.replace(/\[prüfen\]/g, '<span class="pr">[prüfen]</span>'); }
+  function pr(t) { return t.replace(/\s*\[prüfen\]/g, ''); }
   function preis(n) { return n == null ? '-' : (zeigePreise ? euro(n) : 'auf Anfrage'); }
   function frei(e) { return e.status !== 'reserviert'; }
   function verfuegbar(v) { return W.einheiten.filter(function (e) { return frei(e) && (!v || e[v] != null); }); }
@@ -34,6 +34,7 @@
     l.forEach(function (e) { if (e.u != null) w.push(e.u); if (e.s != null) w.push(e.s); });
     return w.length ? (zeigePreise ? 'ab ' + euro(Math.min.apply(null, w)) : 'Preise auf Anfrage') : '';
   }
+  function zi(n) { return String(n).replace('.', ','); }
   function wohnungen(n) { return n + (n === 1 ? ' Wohnung' : ' Wohnungen'); }
 
   /* Platzhalter mit Zahlen fuellen */
@@ -141,19 +142,20 @@
     tr.setAttribute('data-ebene', e.ebene);
     tr.setAttribute('aria-expanded', String(offen));
     var marke = weitere ? '' : e.status === 'reserviert' ? '<span class="marke">Reserviert</span>' : e.status === 'muster' ? '<span class="marke marke--muster">Musterwohnung</span>' : '';
-    var typ = weitere ? e.typ + ', ' : e.zimmer + ' Zi., ';
+    var typ = weitere ? e.typ + ', ' : zi(e.zimmer) + ' Zi., ';
     var pu, ps;
     if (weitere) { pu = '<td class="r nur-gross" colspan="2"><span class="preis preis--leise">auf Anfrage</span></td>'; ps = ''; }
+    else if (e.bestand) { pu = '<td class="r nur-gross" colspan="2"><span class="preis">' + (aus ? '-' : 'Preis auf Anfrage') + '</span></td>'; ps = ''; }
     else {
       pu = '<td class="r nur-gross"><span class="preis' + (S.zustand === 's' ? ' preis--leise' : '') + '">' + (aus ? '-' : e.u == null ? 'nur saniert' : preis(e.u)) + '</span></td>';
       ps = '<td class="r nur-gross"><span class="preis' + (S.zustand === 'u' ? ' preis--leise' : '') + '">' + (aus ? '-' : preis(e.s)) + '</span></td>';
     }
     var zp = function (v) { return '<span class="zp"><small>' + NAME[v] + '</small>' + preis(e[v]) + '</span>'; };
-    var klein = weitere ? '<span class="zp">auf Anfrage</span>' : aus ? '<span class="zp">reserviert</span>' : (e.u != null ? zp('u') : '') + zp('s');
+    var klein = weitere ? '<span class="zp">auf Anfrage</span>' : (e.bestand && !aus) ? '<span class="zp">Preis auf Anfrage</span>' : aus ? '<span class="zp">reserviert</span>' : (e.u != null ? zp('u') : '') + zp('s');
     tr.innerHTML =
       '<td><span class="top">Top ' + e.top + '</span><span class="neben nur-klein">' + e.ebene + ', ' + typ + qm(e.nfl) + '</span>' + marke + '</td>' +
       '<td class="nur-gross">' + e.ebene + '</td>' +
-      '<td class="nur-gross">' + (weitere ? e.typ : e.zimmer) + '</td>' +
+      '<td class="nur-gross">' + (weitere ? e.typ : zi(e.zimmer)) + '</td>' +
       '<td class="nur-gross">' + qm(e.nfl) + (e.frei.length ? '<span class="neben">' + e.frei.map(function (f) { return f[0]; }).join(', ') + '</span>' : '') + '</td>' +
       pu + ps +
       '<td class="r nur-klein">' + klein + '</td>' +
@@ -164,7 +166,7 @@
     tr.addEventListener('mouseenter', function () { heiss(e.ebene, true); });
     tr.addEventListener('mouseleave', function () { heiss(e.ebene, false); });
     frag.appendChild(tr);
-    if (offen) frag.appendChild(weitere ? detailWeitere(e) : detail(e));
+    if (offen) frag.appendChild(weitere ? detailWeitere(e) : e.bestand ? detailBestand(e) : detail(e));
     return frag;
   }
 
@@ -172,9 +174,7 @@
     var tr = document.createElement('tr');
     tr.className = 'detail';
     var hin = [];
-    if (e.zimmerHinweis) hin.push(e.zimmerHinweis);
-    if (e.planHinweis) hin.push(e.planHinweis);
-    if (e.ohneBad) hin.push('Im Bestand ohne eigenes Bad und WC in der Wohnung, laut Nutzwertgutachten.');
+    if (e.ohneBad) hin.push('Im Bestand ohne eigenes Bad und WC in der Wohnung.');
     if (e.status === 'muster') hin.push('Musterwohnung, nur saniert erhältlich.');
     if (e.status === 'reserviert') hin.push('Derzeit reserviert. Gerne merken wir Sie vor.');
     var z = e[st.zustand] == null ? 's' : st.zustand;
@@ -190,8 +190,8 @@
           '<button type="button" data-z="u" aria-pressed="' + (z === 'u') + '"' + (e.u == null ? ' disabled' : '') + '>Unsaniert</button>' +
         '</div>' +
         '<div><div class="zustand__preis">' + (frei(e) ? preis(e[z]) : 'Reserviert') + '</div><p class="zustand__text">' + L.text + '</p>' +
-          '<ul class="zustand__liste">' + L.liste.map(function (x) { if (x === 'FENSTER') x = e.fensterTuer ? 'Fenster und Eingangstür bereits erneuert' : e.fensterBestand ? 'Fenster und Eingangstür im Bestand' : 'Fenster und Eingangstür: Stand laut Bauträger [prüfen]'; return '<li>' + pr(x) + '</li>'; }).join('') + '</ul>' +
-          (location.pathname.replace(/-v2$/, '') !== L.href ? '<p class="zustand__mehr"><a href="' + L.href + (/-v2$/.test(location.pathname) ? '-v2' : '') + '">Mehr zu ' + NAME[z] + '</a></p>' : '') + '</div>' +
+          '<ul class="zustand__liste">' + L.liste.map(function (x) { if (x === 'FENSTER') x = e.fensterTuer ? 'Fenster und Eingangstür bereits erneuert' : e.fensterBestand ? 'Fenster und Eingangstür im Bestand' : ''; return x ? '<li>' + pr(x) + '</li>' : ''; }).join('') + '</ul>' +
+          (location.pathname !== L.href ? '<p class="zustand__mehr"><a href="' + L.href + '">Mehr zu ' + NAME[z] + '</a></p>' : '') + '</div>' +
         '<dl class="fakt"><dt>Nutzfläche</dt><dd>' + qm(e.nfl) + '</dd><dt>Zimmer</dt><dd>' + e.zimmer + '</dd><dt>Geschoss</dt><dd>' + e.ebene + '</dd><dt>Ausrichtung</dt><dd>' + e.richtung + '</dd><dt>Seite</dt><dd>' + e.lage + '</dd>' +
         (e.frei.length ? '<dt>Freifläche</dt><dd>' + e.frei.map(function (f) { return f[0] + ' ' + qm(f[1]); }).join(', ') + '</dd>' : '') + '</dl>' +
         (hin.length ? '<p class="hinweis">' + pr(hin.join(' ')) + '</p>' : '') +
@@ -202,6 +202,25 @@
     });
     $$('[data-anfrage]', tr).forEach(function (b) { b.addEventListener('click', function (ev) { ev.stopPropagation(); oeffneAnfrage(e, b.getAttribute('data-anfrage')); }); });
     $$('[data-plan]', tr).forEach(function (b) { b.addEventListener('click', function (ev) { ev.stopPropagation(); oeffnePlan(e); }); });
+    return tr;
+  }
+
+  function detailBestand(e) {
+    var tr = document.createElement('tr');
+    tr.className = 'detail';
+    var hin = [];
+    if (e.hinweis) hin.push(e.hinweis);
+    if (e.ohneBad) hin.push('Im Bestand ohne eigenes Bad und WC in der Wohnung.');
+    if (!frei(e)) hin.push('Derzeit reserviert. Gerne merken wir Sie vor.');
+    tr.innerHTML = '<td colspan="8"><div class="detail__in"><div class="detail__plan"><div class="plan plan--leer"><span>Unterlagen auf Anfrage</span></div></div><div class="detail__info">' +
+      '<div><div class="zustand__preis">' + (frei(e) ? 'Preis auf Anfrage' : 'Reserviert') + '</div><p class="zustand__text">Wohnung im Bestand. Kaufpreis und Unterlagen auf Anfrage.</p></div>' +
+      '<dl class="fakt"><dt>Nutzfläche</dt><dd>' + qm(e.nfl) + '</dd><dt>Zimmer</dt><dd>' + zi(e.zimmer) + '</dd><dt>Geschoss</dt><dd>' + e.ebene + '</dd>' + (e.frei.length ? '<dt>Freifläche</dt><dd>' + e.frei.map(function (f) { return f[0] + ' ' + qm(f[1]); }).join(', ') + '</dd>' : '') + '</dl>' +
+      (hin.length ? '<p class="hinweis">' + hin.join(' ') + '</p>' : '') +
+      '<div class="detail__knoepfe"><button type="button" class="knopf knopf--voll" data-anfrage-frei>' + (frei(e) ? 'Top ' + e.top + ' anfragen' : 'Vormerken lassen') + ' ' + PFEIL + '</button></div></div></div></td>';
+    $('[data-anfrage-frei]', tr).addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      oeffneFrei('Top ' + e.top, 'Wohnung im Bestand, ' + e.ebene + ', ' + qm(e.nfl), 'Top ' + e.top, 'bestand');
+    });
     return tr;
   }
 
@@ -228,7 +247,7 @@
       $$('.haus__zone[data-ebene]', $('#finder')).forEach(function (z) { z.setAttribute('aria-pressed', String(z.getAttribute('data-ebene') === st.ebene)); });
     }
     var passt = function (e) {
-      if (st.zimmer !== 'Alle' && (st.zimmer === 3 ? e.zimmer < 3 : e.zimmer !== st.zimmer)) return false;
+      if (st.zimmer !== 'Alle' && (st.zimmer === 3 ? e.zimmer < 3 : Math.floor(e.zimmer) !== st.zimmer)) return false;
       if (st.ebene !== 'Alle' && e.ebene !== st.ebene) return false;
       return true;
     };
@@ -298,6 +317,7 @@
     $('#fenster-plan').innerHTML = '<img src="' + e.plan + '" alt="Verkaufsplan Top ' + e.top + '">';
     $('#fenster-zur-anfrage').onclick = function () { oeffneAnfrage(e, st.zustand); };
     $('#fenster-zur-anfrage').hidden = !frei(e);
+    $('#fenster-neben').hidden = true;
     oeffne('plan');
   }
   function formLeer() { $('#meldung').textContent = ''; form.hidden = false; $('#fenster-danke').hidden = true; }
@@ -306,12 +326,14 @@
     $('#fenster-titel').textContent = 'Top ' + e.top + ', ' + NAME[n];
     $('#fenster-fakten').textContent = e.ebene + ', ' + qm(e.nfl) + ', ' + e.zimmer + ' Zimmer' + (frei(e) && e[n] != null && zeigePreise ? ', ' + euro(e[n]) : '');
     fe.top.value = 'Top ' + e.top; fe.variante.value = NAME[n];
+    $('#fenster-neben').hidden = !(frei(e) && e[n] != null && zeigePreise);
     formLeer(); oeffne('anfrage');
   }
   function oeffneFrei(titel, fakten, top, variante) {
     $('#fenster-titel').textContent = titel;
     $('#fenster-fakten').textContent = fakten;
     fe.top.value = top; fe.variante.value = variante;
+    $('#fenster-neben').hidden = true;
     formLeer(); oeffne('anfrage');
   }
   $$('[data-anfrage-thema]').forEach(function (b) {
@@ -326,7 +348,13 @@
     if (!form.checkValidity()) { m.textContent = 'Bitte Name, E-Mail und Telefon ausfüllen und den Datenschutzhinweis bestätigen.'; return; }
     var daten = { seite: location.pathname, anzeige: root.dataset.anzeige || '', top: fe.top.value, variante: fe.variante.value, name: fe.name.value, email: fe.email.value, telefon: fe.telefon.value, nachricht: fe.nachricht.value };
     var ziel = form.getAttribute('data-endpoint');
-    if (!ziel) { m.innerHTML = 'Vorschau: Der Versand ist noch nicht angebunden <span class="pr">[prüfen]</span>. Erfasst würden ' + [daten.top, daten.variante, daten.seite].join(', ') + '.'; return; }
+    if (!ziel) {
+      var betreff = 'Anfrage Das Wimmer' + (daten.top && daten.top !== '-' ? ', ' + daten.top : '') + (daten.variante && daten.variante !== '-' ? ', ' + daten.variante : '');
+      var text = [daten.nachricht, '', 'Name: ' + daten.name, 'E-Mail: ' + daten.email, 'Telefon: ' + daten.telefon].join('\n');
+      location.href = 'mailto:lara.jonas.ext@unio.at?subject=' + encodeURIComponent(betreff) + '&body=' + encodeURIComponent(text);
+      m.textContent = 'Ihr E-Mail-Programm öffnet sich mit der vorbereiteten Anfrage. Bitte senden Sie die E-Mail ab.';
+      return;
+    }
     fetch(ziel, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(daten) })
       .then(function (r) { if (!r.ok) throw 0; form.hidden = true; $('#fenster-danke').hidden = false; form.reset(); })
       .catch(function () { m.textContent = 'Das hat nicht geklappt. Bitte versuchen Sie es noch einmal.'; });
