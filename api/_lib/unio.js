@@ -2,7 +2,7 @@
    Vercel-Variablen:
    - UNIO_LANDINGPAGE_TOKEN  Service Token mit der Rolle "Landingpage-Leads", Format tokenId.secret
    - UNIO_PROJEKT_ID         optional, UNIO-Projekt-ID von Das Wimmer, Standard 37 (laut Daniel 16.12.2026)
-   - UNIO_EINHEITEN          optional, JSON mit UNIO-Objekt-IDs je Top, z. B. {"2":101,"5":102}
+   - UNIO_EINHEITEN          optional, überschreibt die Tabelle EINHEITEN unten, gleiches Format als JSON
    - UNIO_API_URL            optional, Standard https://api.unio.estate/api/public/landing-page-leads
    - UNIO_PRUEFMODUS         optional, "an" schickt an den Prüf-Eingang (/check), dort wird kein Lead angelegt */
 
@@ -15,8 +15,21 @@ const clip = (v, n) => (v == null ? undefined : (String(v).trim().slice(0, n) ||
 function konfiguriert() { return Boolean(process.env.UNIO_LANDINGPAGE_TOKEN && projektId()); }
 function pruefmodus() { return String(process.env.UNIO_PRUEFMODUS || '').toLowerCase() === 'an'; }
 
+/* UNIO-Objekt-IDs je Top. In UNIO gibt es pro Top zwei Einheiten: saniert (s) und unsaniert (u).
+   Fehlt eine ID, geht die Anfrage an das Projekt. */
+const EINHEITEN = {
+  /* '7': { s: 0, u: 0 }, */
+};
 function einheiten() {
-  try { const m = JSON.parse(process.env.UNIO_EINHEITEN || '{}'); return m && typeof m === 'object' ? m : {}; } catch (e) { return {}; }
+  try { const m = JSON.parse(process.env.UNIO_EINHEITEN || 'null'); if (m && typeof m === 'object') return m; } catch (e) { /* Tabelle im Code */ }
+  return EINHEITEN;
+}
+function objektId(topNr, variante) {
+  const e = einheiten()[topNr];
+  if (!e) return 0;
+  if (typeof e === 'number') return e;
+  const v = /^unsaniert$/i.test(variante || '') ? 'u' : /^saniert$/i.test(variante || '') ? 's' : null;
+  return v ? Number(e[v]) || 0 : 0;
 }
 
 /* Herkunft: Kampagnenangaben aus dem Einstiegslink und die verweisende Seite */
@@ -41,7 +54,7 @@ function herkunft(h) {
 function leadBauen(d) {
   const projekt = projektId();
   const topNr = d.top && /^Top\s+(\d+)$/i.test(d.top) ? d.top.replace(/\D/g, '') : null;
-  const objekt = topNr ? Number(einheiten()[topNr]) : 0;
+  const objekt = topNr ? objektId(topNr, d.variante) : 0;
   const ziel = objekt ? { propertyId: objekt } : { projectId: projekt };
   const wofuer = topNr ? `Top ${topNr}${d.variante && d.variante !== '-' ? ', ' + d.variante : ''}` : (d.top && d.top !== '-' ? d.top : 'Allgemeine Anfrage');
   const h = herkunft(d.herkunft);
