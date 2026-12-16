@@ -18,6 +18,26 @@
   };
   var q = new URLSearchParams(location.search);
 
+  /* Herkunft der Anfrage: Kampagnenangaben aus dem Einstiegslink und die verweisende Seite. Nur im Sitzungsspeicher
+     des Tabs, kein Cookie. Geht mit der Anfrage an /api/anfrage und von dort an den UNIO-Lead-Eingang. */
+  var HERKUNFT_FELDER = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'campaign_id', 'adset_id', 'ad_id', 'fbclid', 'gclid'];
+  var herkunft = (function () {
+    var h = {};
+    try { h = JSON.parse(sessionStorage.getItem('dw_herkunft') || '{}') || {}; } catch (e) { h = {}; }
+    var neu = {};
+    HERKUNFT_FELDER.forEach(function (k) { if (q.get(k)) neu[k] = q.get(k).slice(0, 500); });
+    var ref = '';
+    try { ref = document.referrer && new URL(document.referrer).hostname !== location.hostname ? document.referrer.slice(0, 500) : ''; } catch (e) { ref = ''; }
+    if (Object.keys(neu).length || (ref && !h.referrer)) {
+      if (Object.keys(neu).length) h = neu;
+      if (ref) h.referrer = ref;
+      h.einstieg = location.href.slice(0, 500);
+      try { sessionStorage.setItem('dw_herkunft', JSON.stringify(h)); } catch (e) { /* ohne Speicher weiter */ }
+    }
+    return h;
+  })();
+  function einsendung() { return 'dw-' + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); }
+
   function euro(n) { return '€ ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   function qm(n) { return n.toFixed(2).replace('.', ',') + ' m²'; }
   function pr(t) { return t.replace(/\s*\[prüfen\]/g, ''); }
@@ -346,18 +366,26 @@
     ev.preventDefault();
     var m = $('#meldung');
     if (!form.checkValidity()) { m.textContent = 'Bitte Name, E-Mail und Telefon ausfüllen und den Datenschutzhinweis bestätigen.'; return; }
-    var daten = { seite: location.pathname, anzeige: root.dataset.anzeige || '', top: fe.top.value, variante: fe.variante.value, name: fe.name.value, email: fe.email.value, telefon: fe.telefon.value, nachricht: fe.nachricht.value };
+    var daten = { seite: location.pathname, seiteUrl: location.origin + location.pathname, anzeige: root.dataset.anzeige || '', top: fe.top.value, variante: fe.variante.value, name: fe.name.value, email: fe.email.value, telefon: fe.telefon.value, nachricht: fe.nachricht.value, einwilligung: !!fe.datenschutz.checked, website: fe.website ? fe.website.value : '', herkunft: herkunft, einsendung: form.dataset.einsendung || (form.dataset.einsendung = einsendung()) };
     var ziel = form.getAttribute('data-endpoint');
-    if (!ziel) {
+    var knopf = form.querySelector('[type="submit"]');
+    function perMail() {
       var betreff = 'Anfrage Das Wimmer' + (daten.top && daten.top !== '-' ? ', ' + daten.top : '') + (daten.variante && daten.variante !== '-' ? ', ' + daten.variante : '');
       var text = [daten.nachricht, '', 'Name: ' + daten.name, 'E-Mail: ' + daten.email, 'Telefon: ' + daten.telefon].join('\n');
       location.href = 'mailto:lara.jonas.ext@unio.at?subject=' + encodeURIComponent(betreff) + '&body=' + encodeURIComponent(text);
       m.textContent = 'Ihr E-Mail-Programm öffnet sich mit der vorbereiteten Anfrage. Bitte senden Sie die E-Mail ab.';
-      return;
     }
+    if (!ziel) { perMail(); return; }
+    knopf.disabled = true; m.textContent = 'Wird gesendet …';
     fetch(ziel, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(daten) })
-      .then(function (r) { if (!r.ok) throw 0; form.hidden = true; $('#fenster-danke').hidden = false; form.reset(); })
-      .catch(function () { m.textContent = 'Das hat nicht geklappt. Bitte versuchen Sie es noch einmal.'; });
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
+      .then(function (x) {
+        knopf.disabled = false;
+        if (x.j && x.j.ok) { m.textContent = ''; form.hidden = true; $('#fenster-danke').hidden = false; form.reset(); delete form.dataset.einsendung; return; }
+        if (x.status === 503 && x.j && x.j.code === 'nicht_konfiguriert') { perMail(); return; }
+        m.textContent = (x.j && x.j.fehler) || 'Das hat nicht geklappt. Bitte versuchen Sie es noch einmal oder schreiben Sie an lara.jonas.ext@unio.at.';
+      })
+      .catch(function () { knopf.disabled = false; m.textContent = 'Das hat nicht geklappt. Bitte versuchen Sie es noch einmal oder schreiben Sie an lara.jonas.ext@unio.at.'; });
   });
 
   /* Akkordeon und Register, jeweils exklusiv */

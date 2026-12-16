@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Anfragen | Das Wimmer</title>
+<style>
+  :root{--ink:#13233F;--grau:#5F6A7D;--linie:rgba(19,35,63,.13);--papier:#FAF9F6;--amber:#C8893A}
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--papier)}
+  main{max-width:1400px;margin:0 auto;padding:40px 24px 80px}
+  h1{font-weight:300;font-size:34px;margin:0 0 6px}
+  p.unter{color:var(--grau);margin:0 0 28px}
+  form.login{display:flex;gap:12px;flex-wrap:wrap;max-width:520px}
+  input{font:inherit;padding:10px 12px;border:1px solid var(--linie);border-radius:6px;background:#fff;flex:1;min-width:220px}
+  button,a.knopf{font:inherit;padding:10px 16px;border:1px solid var(--ink);border-radius:6px;background:var(--ink);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+  button.leise,a.knopf.leise{background:transparent;color:var(--ink)}
+  button:disabled{opacity:.5;cursor:wait}
+  .leiste{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+  .zahlen{display:flex;gap:28px;flex-wrap:wrap;margin:0 0 22px}
+  .zahlen div b{display:block;font-size:26px;font-weight:300}
+  .zahlen div span{color:var(--grau);font-size:13px}
+  .hinweis{padding:12px 14px;border-left:3px solid var(--amber);background:#fff;margin:0 0 18px}
+  .tabelle{overflow-x:auto;background:#fff;border:1px solid var(--linie);border-radius:8px}
+  table{border-collapse:collapse;width:100%;min-width:1100px}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--linie);font-size:13.5px}
+  th{font-weight:500;color:var(--grau);background:#F3F1EC;position:sticky;top:0}
+  td.n{white-space:pre-wrap;max-width:320px}
+  .s{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:#EEE}
+  .s-ok{background:#DDEFE1}.s-pruefung{background:#E3E9F6}.s-fehler{background:#F6DEDA}.s-offen{background:#F6ECD6}.s-unklar{background:#F6ECD6}.s-nicht_konfiguriert{background:#EEE}
+  small{color:var(--grau)}
+  #meldung{color:var(--grau);margin-left:6px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Anfragen Das Wimmer</h1>
+  <p class="unter">Sicherungskopie aller Anfragen der Website und ihr Status im UNIO-Lead-Eingang.</p>
+
+  <form class="login" id="login" hidden>
+    <input type="password" id="passwort" placeholder="Passwort" autocomplete="current-password" required>
+    <button type="submit">Anmelden</button>
+    <p id="login-meldung" style="width:100%;color:#9a3b2e;margin:4px 0 0"></p>
+  </form>
+
+  <section id="bereich" hidden>
+    <div id="hinweise"></div>
+    <div class="zahlen" id="zahlen"></div>
+    <div class="leiste">
+      <button type="button" id="nachsenden">Offene an UNIO senden</button>
+      <button type="button" class="leise" id="nachsenden-unklar">Auch unklare senden</button>
+      <a class="knopf leise" href="/api/admin?format=csv">CSV herunterladen</a>
+      <button type="button" class="leise" id="neu">Aktualisieren</button>
+      <button type="button" class="leise" id="abmelden">Abmelden</button>
+      <span id="meldung"></span>
+    </div>
+    <div class="tabelle"><table>
+      <thead><tr><th>Nr.</th><th>Eingang</th><th>Anfrage zu</th><th>Name</th><th>E-Mail</th><th>Telefon</th><th>Nachricht</th><th>Quelle</th><th>UNIO</th></tr></thead>
+      <tbody id="zeilen"></tbody>
+    </table></div>
+  </section>
+</main>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var TEXT = { ok: 'angekommen', pruefung: 'Prüfmodus ok', fehler: 'Fehler, wird nachgesendet', offen: 'offen', unklar: 'unklar', nicht_konfiguriert: 'UNIO nicht eingerichtet' };
+  function zelle(tr, text, klasse) { var td = document.createElement('td'); if (klasse) td.className = klasse; td.textContent = text == null ? '' : text; tr.appendChild(td); return td; }
+  function datum(v) { if (!v) return ''; var d = new Date(v); return d.toLocaleDateString('de-AT') + ' ' + d.toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' }); }
+  function laden() {
+    $('#meldung').textContent = 'Lädt …';
+    fetch('/api/admin', { credentials: 'same-origin' }).then(function (r) {
+      if (r.status === 401) { $('#bereich').hidden = true; $('#login').hidden = false; $('#meldung').textContent = ''; return null; }
+      return r.json();
+    }).then(function (j) {
+      if (!j) return;
+      $('#login').hidden = true; $('#bereich').hidden = false; $('#meldung').textContent = '';
+      var h = [];
+      if (j.hinweis) h.push(j.hinweis + '. Anfragen gehen dann nur direkt an UNIO.');
+      if (!j.unio) h.push('UNIO ist noch nicht eingerichtet (Token fehlt). Anfragen werden nur gesichert.');
+      if (j.pruefmodus) h.push('Prüfmodus ist an: Anfragen gehen an den Prüf-Eingang, in UNIO wird kein Lead angelegt.');
+      $('#hinweise').innerHTML = '';
+      h.forEach(function (t) { var p = document.createElement('p'); p.className = 'hinweis'; p.textContent = t; $('#hinweise').appendChild(p); });
+      var a = j.anfragen || [], z = { alle: a.length, ok: 0, offen: 0 };
+      a.forEach(function (x) { if (x.unio_status === 'ok' || x.unio_status === 'pruefung') z.ok++; else z.offen++; });
+      $('#zahlen').innerHTML = '';
+      [['Anfragen', z.alle], ['bei UNIO angekommen', z.ok], ['noch nicht bei UNIO', z.offen]].forEach(function (k) {
+        var d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span');
+        b.textContent = k[1]; s.textContent = k[0]; d.appendChild(b); d.appendChild(s); $('#zahlen').appendChild(d);
+      });
+      var tb = $('#zeilen'); tb.innerHTML = '';
+      a.forEach(function (x) {
+        var tr = document.createElement('tr');
+        zelle(tr, x.id); zelle(tr, datum(x.erstellt)); zelle(tr, x.wofuer); zelle(tr, x.name); zelle(tr, x.email); zelle(tr, x.telefon);
+        zelle(tr, x.nachricht, 'n'); zelle(tr, (x.quelle || '') + (x.kampagne ? ', ' + x.kampagne : ''));
+        var td = zelle(tr, ''); var s = document.createElement('span'); s.className = 's s-' + x.unio_status; s.textContent = TEXT[x.unio_status] || x.unio_status; td.appendChild(s);
+        if (x.unio_id) { td.appendChild(document.createElement('br')); var i = document.createElement('small'); i.textContent = 'Lead-ID ' + x.unio_id; td.appendChild(i); }
+        if (x.unio_info && x.unio_status !== 'ok') { td.appendChild(document.createElement('br')); var f = document.createElement('small'); f.textContent = x.unio_info; td.appendChild(f); }
+        tb.appendChild(tr);
+      });
+    }).catch(function () { $('#meldung').textContent = 'Konnte nicht laden.'; });
+  }
+  $('#login').addEventListener('submit', function (e) {
+    e.preventDefault();
+    fetch('/api/admin', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aktion: 'anmelden', passwort: $('#passwort').value }) })
+      .then(function (r) { if (r.ok) { $('#passwort').value = ''; $('#login-meldung').textContent = ''; laden(); } else { $('#login-meldung').textContent = 'Passwort falsch.'; } });
+  });
+  function nachsenden(unklar) {
+    var k = [$('#nachsenden'), $('#nachsenden-unklar')]; k.forEach(function (b) { b.disabled = true; });
+    $('#meldung').textContent = 'Wird gesendet …';
+    fetch('/api/nachsenden', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ unklar: unklar }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { k.forEach(function (b) { b.disabled = false; }); $('#meldung').textContent = j.hinweis || (j.geprueft + ' geprüft, ' + j.angekommen + ' angekommen, ' + j.weiterOffen + ' weiter offen.'); laden(); })
+      .catch(function () { k.forEach(function (b) { b.disabled = false; }); $('#meldung').textContent = 'Senden fehlgeschlagen.'; });
+  }
+  $('#nachsenden').addEventListener('click', function () { nachsenden(false); });
+  $('#nachsenden-unklar').addEventListener('click', function () { if (confirm('Unklare Anfragen hat UNIO eventuell schon angelegt. Trotzdem erneut senden?')) nachsenden(true); });
+  $('#neu').addEventListener('click', laden);
+  $('#abmelden').addEventListener('click', function () { fetch('/api/admin', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aktion: 'abmelden' }) }).then(laden); });
+  laden();
+})();
+</script>
+</body>
+</html>

@@ -961,3 +961,6 @@ p,li,dd{text-wrap:pretty}
   .bildreihe--blatt .bildreihe__f{width:84vw}
   .bildreihe--blatt .bildreihe__f img{height:auto}
 }
+
+/* Honeypot gegen Bots */
+.feld-falle{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}

@@ -10,7 +10,7 @@ const path = require('path');
 const R = path.join(__dirname, '..');
 const LOGO = fs.readFileSync(path.join(__dirname, 'logo-header.svg.txt'), 'utf8');
 const WORT = fs.readFileSync(path.join(__dirname, 'logo-wort.svg.txt'), 'utf8');
-const V = 'v=39';
+const V = 'v=40';
 const PF = '<svg class="pfeil" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8"/></svg>';
 const PFAB = '<svg class="pfeil pfeil--ab" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8"/></svg>';
 const OVAL = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8"/></svg>';
@@ -85,8 +85,9 @@ const FENSTER = `<div class="fenster" id="fenster" hidden role="dialog" aria-mod
     <p class="klein fenster__neben" id="fenster-neben" hidden>Zuzüglich Kaufnebenkosten, siehe unter der Liste, inklusive 3 % Vermittlungsprovision zuzüglich 20 % USt.</p>
     <div id="fenster-plan"></div>
     <button type="button" class="knopf knopf--voll" id="fenster-zur-anfrage">Diese Wohnung anfragen ${PF}</button>
-    <form id="anfrageform" novalidate data-endpoint="">
+    <form id="anfrageform" novalidate data-endpoint="/api/anfrage">
       <input type="hidden" name="top"><input type="hidden" name="variante">
+      <div class="feld-falle" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
       <div class="feld"><input id="f-name" name="name" required autocomplete="name" placeholder=" "><label for="f-name">Name</label></div>
       <div class="feld"><input id="f-mail" name="email" type="email" required autocomplete="email" placeholder=" "><label for="f-mail">E-Mail</label></div>
       <div class="feld"><input id="f-tel" name="telefon" type="tel" required autocomplete="tel" placeholder=" "><label for="f-tel">Telefon</label></div>
@@ -883,7 +884,8 @@ S.rechtliches = {
   <p>Online-Streitbeilegung: Die Europäische Kommission stellt unter <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">ec.europa.eu/consumers/odr</a> eine Plattform bereit. Zur Teilnahme an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle sind wir weder bereit noch verpflichtet.</p>
   <h2 id="datenschutz">Datenschutzerklärung</h2>
   <p><b>Verantwortlicher</b><br>UNIO-VERSE GmbH, Kärntner Straße 12/6-9, 1010 Wien, <a href="mailto:office@unio.at">office@unio.at</a></p>
-  <p><b>Anfragen</b><br>Wenn Sie über das Anfrageformular oder per E-Mail Kontakt aufnehmen, verarbeiten wir Name, E-Mail-Adresse, Telefonnummer, Ihre Nachricht und die gewählte Wohnung, um Ihre Anfrage zu beantworten und den Verkauf zu begleiten. Rechtsgrundlage ist Ihre Einwilligung sowie die Durchführung vorvertraglicher Maßnahmen (Art. 6 Abs. 1 lit. a und b DSGVO). Soweit es für Ihre Anfrage oder den Kauf erforderlich ist, geben wir Ihre Angaben an den Bauträger W20-Development GmbH weiter. Wir speichern die Daten, solange es für die Bearbeitung und einen allfälligen Kauf erforderlich ist, darüber hinaus nur im Rahmen gesetzlicher Aufbewahrungspflichten. Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen.</p>
+  <p><b>Anfragen</b><br>Wenn Sie über das Anfrageformular oder per E-Mail Kontakt aufnehmen, verarbeiten wir Name, E-Mail-Adresse, Telefonnummer, Ihre Nachricht und die gewählte Wohnung, um Ihre Anfrage zu beantworten und den Verkauf zu begleiten. Ihre Anfrage wird dazu in der Vertriebssoftware von UNIO gespeichert und bearbeitet und als Sicherungskopie in einer Datenbank bei Neon Inc. (Rechenzentrum in Frankfurt am Main) abgelegt. Rechtsgrundlage ist Ihre Einwilligung sowie die Durchführung vorvertraglicher Maßnahmen (Art. 6 Abs. 1 lit. a und b DSGVO). Soweit es für Ihre Anfrage oder den Kauf erforderlich ist, geben wir Ihre Angaben an den Bauträger W20-Development GmbH weiter. Wir speichern die Daten, solange es für die Bearbeitung und einen allfälligen Kauf erforderlich ist, darüber hinaus nur im Rahmen gesetzlicher Aufbewahrungspflichten. Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen.</p>
+  <p><b>Herkunft der Anfrage</b><br>Kommen Sie über einen Link mit Kampagnenangaben auf diese Website, etwa aus einer Anzeige, halten wir diese Angaben (zum Beispiel utm-Parameter, die Klick-Kennung von Meta oder Google und die verweisende Seite) bis zum Schließen des Browser-Tabs im Sitzungsspeicher Ihres Browsers. Mit Ihrer Anfrage übermitteln wir sie an uns, um nachvollziehen zu können, über welchen Weg Anfragen entstehen (Art. 6 Abs. 1 lit. f DSGVO). Es werden dafür keine Cookies gesetzt und keine Daten an Werbeplattformen gesendet.</p>
   <p><b>Hosting und Server-Logfiles</b><br>Die Website wird bei Vercel Inc. gehostet. Beim Aufruf werden technisch notwendige Daten verarbeitet (IP-Adresse, Datum und Uhrzeit, abgerufene Seite, Browser und Betriebssystem), um die Website sicher und stabil bereitzustellen (Art. 6 Abs. 1 lit. f DSGVO). Eine Übermittlung in die USA erfolgt auf Grundlage des EU-US Data Privacy Framework beziehungsweise von Standardvertragsklauseln.</p>
   <p><b>Schriften</b><br>Die Schrift Outfit wird von Google Fonts (Google Ireland Limited) geladen. Dabei wird Ihre IP-Adresse an Google übermittelt (Art. 6 Abs. 1 lit. f DSGVO, einheitliche und schnelle Darstellung der Website).</p>
   <p><b>Cookies und Analyse</b><br>Diese Website setzt keine Cookies und keine Analyse- oder Werbewerkzeuge ein.</p>

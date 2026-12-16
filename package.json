@@ -1,0 +1,9 @@
+{
+  "name": "das-wimmer",
+  "private": true,
+  "description": "Das Wimmer: statische Website plus Anfrage-Funktion (Vercel Functions). Anfragen gehen gesichert in Neon Postgres und sofort an den UNIO-Lead-Eingang.",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  }
+}

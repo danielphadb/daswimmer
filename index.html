@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/lp/img/foto/fassade-sommer.jpg">
-<link rel="stylesheet" href="/assets/w/w.css?v=39">
+<link rel="stylesheet" href="/assets/w/w.css?v=40">
 </head>
 <body class="hat-held stil-bw">
 <header class="kopf"><div class="wrap">
@@ -171,8 +171,9 @@
     <p class="klein fenster__neben" id="fenster-neben" hidden>Zuzüglich Kaufnebenkosten, siehe unter der Liste, inklusive 3 % Vermittlungsprovision zuzüglich 20 % USt.</p>
     <div id="fenster-plan"></div>
     <button type="button" class="knopf knopf--voll" id="fenster-zur-anfrage">Diese Wohnung anfragen <svg class="pfeil" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8"/></svg></button>
-    <form id="anfrageform" novalidate data-endpoint="">
+    <form id="anfrageform" novalidate data-endpoint="/api/anfrage">
       <input type="hidden" name="top"><input type="hidden" name="variante">
+      <div class="feld-falle" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
       <div class="feld"><input id="f-name" name="name" required autocomplete="name" placeholder=" "><label for="f-name">Name</label></div>
       <div class="feld"><input id="f-mail" name="email" type="email" required autocomplete="email" placeholder=" "><label for="f-mail">E-Mail</label></div>
       <div class="feld"><input id="f-tel" name="telefon" type="tel" required autocomplete="tel" placeholder=" "><label for="f-tel">Telefon</label></div>
@@ -186,7 +187,7 @@
   </div>
 </div>
 <script>window.SEITE={};</script>
-<script src="/assets/lp/einheiten.js?v=39"></script>
-<script src="/assets/w/w.js?v=39"></script>
+<script src="/assets/lp/einheiten.js?v=40"></script>
+<script src="/assets/w/w.js?v=40"></script>
 </body>
 </html>
