@@ -18,7 +18,16 @@ function pruefmodus() { return String(process.env.UNIO_PRUEFMODUS || '').toLower
 /* UNIO-Objekt-IDs je Top. In UNIO gibt es pro Top zwei Einheiten: saniert (s) und unsaniert (u).
    Fehlt eine ID, geht die Anfrage an das Projekt. */
 const EINHEITEN = {
-  /* '7': { s: 0, u: 0 }, */
+  '2': { s: 448, u: 447 },
+  '5': { s: 450, u: 449 },
+  '7': { s: 452, u: 451 },
+  '10': { s: 454, u: 453 },
+  '11': { s: 456, u: 455 },
+  '12': { s: 458, u: 457 },
+  '14': { s: 460, u: 459 },
+  '17': { s: 461 },
+  '24': { s: 463, u: 462 },
+  '26': { s: 465, u: 464 },
 };
 function einheiten() {
   try { const m = JSON.parse(process.env.UNIO_EINHEITEN || 'null'); if (m && typeof m === 'object') return m; } catch (e) { /* Tabelle im Code */ }
