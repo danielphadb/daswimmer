@@ -210,7 +210,7 @@ function mixAus(v) {
     <figure class="mix__f" style="left:0;top:8%;width:26%;aspect-ratio:3/4" data-speed=".6"><img src="/assets/lp/img/saniert-zimmer.jpg" alt="Zimmer saniert mit Fischgrätparkett in Eiche, Symbolbild" loading="lazy" style="object-position:62% 50%"><figcaption>Fischgrät in Eiche, Symbolbild</figcaption></figure>
     <figure class="mix__f" style="left:30%;top:0;width:20%;aspect-ratio:1/1" data-speed="1.4"><img src="/assets/lp/img/foto/wohnungstuer.jpg" alt="Weiße Wohnungseingangstür mit Kassetten und Messingbeschlag" loading="lazy" style="object-position:50% 55%"><figcaption>Wohnungstür</figcaption></figure>
     <figure class="mix__f" style="right:0;top:4%;width:30%;aspect-ratio:4/3" data-speed=".9"><img src="/assets/lp/img/foto/stiegenhaus-quer.jpg" alt="Stiegenhaus mit Gusseisengeländer und Fliesen im Gang" loading="lazy"><figcaption>Stiegenhaus</figcaption></figure>
-    <figure class="mix__f" style="left:12%;bottom:0;width:22%;aspect-ratio:4/5" data-speed="1.2"><img src="/assets/lp/img/foto/bassena.jpg" alt="Historische Bassena mit Messinghahn" loading="lazy"><figcaption>Bassena</figcaption></figure>
+    <figure class="mix__f" style="left:12%;bottom:0;width:22%;aspect-ratio:4/5" data-speed="1.2"><img src="/assets/lp/img/foto/bassena.jpg" alt="Bassena am Gang mit Messinghahn" loading="lazy"><figcaption>Bassena</figcaption></figure>
     <figure class="mix__f" style="right:18%;bottom:6%;width:24%;aspect-ratio:1/1" data-speed=".7"><img src="/assets/lp/img/foto/fliesen.jpg" alt="Fliesen im Gang mit Ornament und Bordüre" loading="lazy"><figcaption>Fliesen im Gang</figcaption></figure>
     <div class="mix__linie" style="right:8%;top:36%;width:18%" data-speed="1.6" aria-hidden="true"></div>
     <div class="mix__text"><h3 data-zeilen>Eiche, Feinsteinzeug,<br>Messing und Weiß.</h3><p data-rv>Was Sie im Haus erwartet und was in der sanierten Wohnung verbaut wird.</p></div>
@@ -283,6 +283,8 @@ const VISU_REIHE = [
 ];
 /* Bau- und Ausstattungsbeschreibung aus dem Käuferdatenraum, ohne Deckblatt (Entwurfsvermerk) */
 const BAB_SEITEN = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => { const f = '/assets/bab/seite-' + String(i).padStart(2, '0') + '.webp'; return { src: f, href: f, alt: 'Bau- und Ausstattungsbeschreibung, Seite ' + i, w: 1400, h: 1980, t: 'Seite ' + i }; });
+/* Ausstattungsbeschreibung Allgemeinflächen (Bauträger, Stand 16.12.2026), 8 Seiten quer */
+const AUSST_SEITEN = [1, 2, 3, 4, 5, 6, 7, 8].map(i => ({ src: '/assets/ausstattung/seite-0' + i + '.webp', alt: 'Ausstattungsbeschreibung Allgemeinflächen, Seite ' + i, w: 1400, h: 990, t: 'Seite ' + i + ' von 8' }));
 const DG_SEITEN = [1, 2, 3, 4, 5, 6, 7].map(i => ({ src: '/assets/dg-teaser/seite-0' + i + '.webp', alt: 'Broschüre Dachgeschoss, Seite ' + i, w: 1800, h: 1273, t: 'Seite ' + i + ' von 7' }));
 function stoerer(src, alt, w, h, nw) {
   return `<section class="stoerer" data-stoerer><img src="${src}" alt="${alt}" width="${w}" height="${h}" loading="lazy"><span class="nachweis">${nw}</span></section>
@@ -564,7 +566,7 @@ const LP = {
     akk: [
       ['Fenster', 'Holz-Aluminium-Fenster mit Dreifachverglasung sind in vielen Wohnungen bereits eingebaut. Den Stand je Wohnung zeigt der Wohnungsfinder.'],
       ['Wohnungseingangstür', 'In vielen Wohnungen ist die Wohnungseingangstür bereits erneuert, den Stand je Wohnung zeigt der Wohnungsfinder.'],
-      ['Leitungen bis zur Wohnungstür', 'Wasser, Strom, Internet, Kanal und Gegensprechanlage sind bis zur Wohnungstür erneuert. Dahinter beginnt Ihr Projekt.'],
+      ['Leitungen bis zur Wohnungstür', 'Strom, Internet und Gegensprechanlage sind bis ins Vorzimmer verlegt, die Wasserleitung bis vor die Wohnungstür. Die Einführung in die Wohnung per Kernbohrung übernehmen Sie, neue Abwasserstränge liegen in den Gängen.'],
       ['Gas und Kamine', 'Gasanschluss je Wohnung, die Gasleitungen sind bis zum Zähler erneuert. Eine Brennwerttherme ist möglich. Laut Kaminplan ist den Wohnungen ein Bestandskamin für die Therme zugeordnet, den Sie auf eigene Kosten anschließen.'],
       ['Grundriss und Bad', 'Die Architektur hat erste Überlegungen zur Planung von Bad und WC angestellt. Den Verkaufsplan sehen Sie im Wohnungsfinder.'],
       ['Das Haus', 'Fassade, Stiegenhaus, Gänge und Innenhof hat der Bauträger bereits saniert.'],
@@ -661,22 +663,22 @@ ${abschluss('Alle Wohnungen<br>mit Grundriss.', '', '#finder', 'Zum Wohnungsfind
 
 /* Das Projekt */
 const ALLG = [
-  ['Fassade und Gebäudehülle', 'Instandsetzung schadhafter Fassadenflächen; Verblechungen, Gesimse, Fassadenprofile und Fensterverdachungen überarbeitet bzw. ergänzt; Wärmedämmung in vorgesehenen Bereichen hergestellt.'],
-  ['Fenster, Türen und Zugänge', 'Holz-Aluminium-Fenster mit Dreifachverglasung in vielen leerstehenden Wohnungen; Sanierung erhaltener Bestandsfenster und Stiegenhaustüren; Schacht- und Eingangstüren adaptiert; Eingangstor und Hoftor erneuert.'],
-  ['Kanal und Entwässerung', 'Kanalleitungen im Hof- und Einfahrtsbereich samt Schächten, Regensinkkästen, Hofabläufen und Gullyvorbereitungen hergestellt bzw. angepasst; Innenhofentwässerung fachgerecht angeschlossen.'],
-  ['Innenhof und Loggien', 'Gefälleausbildung zur Oberflächenentwässerung; neuer Bodenaufbau; Grünstreifen, Pflanzbereiche und erforderliche Abgrenzungen hergestellt bzw. adaptiert. Loggien bei Top 5, 12, 19 und 26.'],
-  ['Müllraum und Nebenflächen', 'Müllraum im Einfahrtsbereich baulich hergestellt: Bodenaufbau, Durchbrüche, Abmauerungen, Putz, Malerei, Brandschutztüre und Entlüftung über Bestand bzw. mechanisch.'],
-  ['Stiegenhaus und Gänge', 'Putz-, Spachtel- und Malerarbeiten; Stuck-, Sockel- und Wandanschlüsse überarbeitet; neuer Bodenaufbau und Fliesenbeläge; Fußabstreifer; abgehängte Decken, Leitungsführung und Revisionsöffnungen hergestellt.'],
-  ['Elektro und Beleuchtung', 'Elektroinstallation der Allgemeinbereiche erneuert bzw. adaptiert; Stiegenhaus- und Hofbeleuchtung samt Leitungsführungen hergestellt.']
+  ['Fassade und Gebäudehülle', 'Schadhafte Fassadenflächen instandgesetzt, Verblechungen erneuert oder angepasst. Kordongesimse, Fassadenprofile, Fensterfaschen und Verdachungen nach dem historischen Bestand wiederhergestellt oder ergänzt. Die Außenwände der neuen Loggien sind gedämmt.'],
+  ['Fenster, Türen und Zugänge', 'Holz-Aluminium-Fenster mit Dreifachverglasung eines österreichischen Herstellers in vielen leerstehenden Wohnungen, äußere Fensterbänke erneuert, die übrigen Fenster und die Stiegenhausfenster vom Tischler saniert. Haustor in Massivholz nach dem historischen Original, Hoftor in Aluminium und Verbundsicherheitsglas. Erhaltene Wohnungseingangs-, Schacht- und Gang-WC-Türen instandgesetzt, an neuen Wohnungszugängen Brandschutztüren mit Schall- und Einbruchsschutz, 2,50 m Durchgangshöhe.'],
+  ['Kanal und Entwässerung', 'Kanalleitungen im Hof- und Einfahrtsbereich neu hergestellt oder angepasst, Schmutz- und Regenwasser im Innenhof getrennt bis zur Grundgrenze geführt. Putzschächte, Regensinkkästen, Hofabläufe und Gullys hergestellt, die Abwasserleitungen im Keller eingebunden.'],
+  ['Innenhof und Loggien', 'Neuer Bodenaufbau mit Pflaster und Gefälle zu den Hofabläufen. Bepflanzter Grünstreifen entlang der Grenzmauer, Wasseranschluss zur Bewässerung, Abmauerung zum Bereich der Erdgeschoßwohnung. Loggien bei Top 5, 12, 19 und 26.'],
+  ['Müllraum und Nebenräume', 'Müllraum in der Einfahrt mit Brandschutztür, Bodenablauf, Rammschutz und mechanischer Entlüftung über Dach. Heiz- und Zählerraum im Keller für die Anlagentechnik und die Zählergerüste vorbereitet.'],
+  ['Stiegenhaus und Gänge', 'Neuer Bodenaufbau und Fliesen im Stil der Bauzeit in Eingang, Durchgang, Gängen und Stiegenhaus, Fußabstreifer im Eingang, Stufen grundgereinigt. Putz ausgebessert, gespachtelt und gestrichen, Stuck und Sockel überarbeitet, abgehängte Decken mit Revisionsöffnungen. Geländer gereinigt, Holzhandläufe geschliffen und geölt, neue Beschilderung und Postkästen, neue Bassenas mit Zu- und Ablauf.'],
+  ['Elektro und Beleuchtung', 'Elektroinstallation der Allgemeinflächen erneuert, neuer Allgemeinverteiler, Leerverrohrung zu den Wohnungen. Neue Leuchten mit Bewegungsmeldern in Eingang, Gängen, Stiegenhaus und Innenhof, Erdspießleuchten im Grünstreifen.']
 ];
 const DGV = [
   ['Statische Ertüchtigung', 'Mauerwerksverpressungen in sämtlichen Geschossen nach statischen Vorgaben für den geplanten Dachgeschossausbau.'],
   ['Aufzugsschacht vorbereitet', 'Aushub, Fundamentierung, Unterfangungen und Stahlbetonschacht bis Oberkante Hofniveau hergestellt; Weiterführung in die oberen Geschoße vorbereitet.'],
-  ['Installationsschächte bis Oberkante Dachboden', 'Neue Installationsschächte vom Kellergeschoß bis in die oberen Geschoße und bis Oberkante Dachboden hergestellt; zusätzliche Schachtführungen im Stiegenhaus berücksichtigt.'],
+  ['Installationsschächte bis Oberkante Dachboden', 'Neue Installationsschächte vom Keller bis zur Oberkante des Dachbodens, dafür wurden ehemalige Gang-WCs aufgelassen. Weitere Schachtführungen für das Dachgeschoss im Bereich des Stiegenhauses vorgesehen.'],
   ['Heizraum und Technikflächen', 'Heizraum im Keller baulich hergestellt bzw. vorbereitet; Flächen, Leitungswege und Anschlusspunkte für Zählergerüste und technische Einrichtungen vorgesehen.'],
-  ['Steigleitungen und Medien', 'Zentrale Leitungsführungen für Wasser, Strom und Internet sowie allgemeine Sanitäranschlüsse und Steigleitungen hergestellt.'],
-  ['Elektro und Kommunikation', 'Elektroleitungen und Gegensprechanlage erneuert; Erweiterbarkeit für das Dachgeschoss berücksichtigt.'],
-  ['Blitzschutzanlage', 'Hofseitige Blitzschutzanlage für den Dachgeschossausbau hergestellt.']
+  ['Steigleitungen und Medien', 'Zentrale Leitungen für Wasser, Strom, Internet und Gegensprechanlage geführt, allgemeine Sanitäranschlüsse und Steigleitungen vom Keller bis in die oberen Geschoße hergestellt und für Leerstands- und Dachgeschosswohnungen vorbereitet.'],
+  ['Elektro und Kommunikation', 'Gegensprechanlage erneuert und für den Anschluss der Dachgeschosswohnungen mit Videofunktion vorbereitet, Stromanschluss des Dachgeschosses vorbereitet.'],
+  ['Blitzschutzanlage', 'Hofseitig Blitzschutzfahnen für das Dachgeschoss errichtet, der Anschluss an den künftigen Blitzschutz ist vorbereitet.']
 ];
 function register(titel, text, liste, umsetzung) {
   return `<div class="register g">
@@ -687,7 +689,7 @@ function register(titel, text, liste, umsetzung) {
 }
 S['das-projekt'] = {
   title: 'Das Projekt: Gründerzeithaus von 1880 | Das Wimmer, 1050 Wien',
-  desc: 'Gebaut 1880, gedacht für die nächsten hundert Jahre: Instandsetzung nach historischem Vorbild, dokumentiert Position für Position, Farb- und Materialkonzept, Produktkatalog und neues Dachgeschoss.',
+  desc: 'Gebaut 1880, gedacht für die nächsten hundert Jahre: Instandsetzung nach historischem Vorbild, dokumentiert Position für Position, Farb- und Materialkonzept, Ausstattungsbeschreibung und neues Dachgeschoss.',
   og: F('fassade-winter'), preload: F('fassade-winter'), aktiv: '/das-projekt', held: true,
   body: `${held({ bilder: [[F('fassade-winter'), 'Das Eckhaus Wimmergasse und Stolberggasse', '']], h1: ['Gebaut 1880.', 'Gedacht für die', 'nächsten hundert Jahre.'],
     seite: `Instandsetzung nach historischem Vorbild, Position für Position dokumentiert, dazu ein neues Dachgeschoss.<br><a class="textlink" href="#massnahmen">Alle Maßnahmen ${PFAB}</a>` })}
@@ -707,11 +709,11 @@ S['das-projekt'] = {
 
 <section class="abschnitt stein"><div class="wrap">
   ${nr(2)}
-  ${kopfteil('Das Haus heute.', 'Hausflur, Stiegenhaus und Bassena. Stuck, Gusseisengeländer und historische Türen werden aufgearbeitet, die Gänge erhalten neue Fliesen im Jugendstil.')}
+  ${kopfteil('Das Haus heute.', 'Hausflur, Stiegenhaus und Bassena. Stuck, Gusseisengeländer und die erhaltenen Türen wurden aufgearbeitet, Gänge und Stiegenhaus haben neue Fliesen im Stil der Bauzeit.')}
   <div class="tafeln g">
     <figure>${bild(F('hausflur'), 'Hausflur mit Kugelleuchten, Postkästen und Fliesen', 1086, 1448)}<figcaption><b>Hausflur</b>Kugelleuchten, Kassettentür und Fliesen mit Bordüre</figcaption></figure>
     <figure>${bild(F('stiegenhaus'), 'Stiegenhaus mit Gusseisengeländer und Holzhandlauf', 1086, 1448)}<figcaption><b>Stiege</b>Steinstufen, Gusseisengeländer und Holzhandlauf</figcaption></figure>
-    <figure>${bild(F('bassena'), 'Historische Bassena mit Messinghahn', 1122, 1402)}<figcaption><b>Bassena</b>Die historische Wasserstelle am Gang</figcaption></figure>
+    <figure>${bild(F('bassena'), 'Bassena am Gang mit Messinghahn', 1122, 1402)}<figcaption><b>Bassena</b>Die Wasserstelle am Gang, neu mit Zu- und Ablauf</figcaption></figure>
   </div>
 </div></section>
 
@@ -733,7 +735,7 @@ ${stoerer(F('stockschild'), 'Stockschild in Messing auf Schwarz', 1448, 1086, ''
 
 <section class="abschnitt" id="material"><div class="wrap">
   ${nr(5)}
-  ${kopfteil('Farb- und<br>Materialkonzept.', 'Der Ausstattungs- und Produktkatalog legt Farben und Materialien der Allgemeinbereiche fest, abgestimmt auf den historischen Charakter des Hauses. Drei Farbtöne tragen Fassade, Fenster und Stiegenhaus.')}
+  ${kopfteil('Farb- und<br>Materialkonzept.', 'Farben und Materialien der Allgemeinbereiche sind auf den historischen Charakter des Hauses abgestimmt. Drei Farbtöne tragen Fassade, Fenster und Stiegenhaus.')}
   <div class="farben" data-rv>
     <div class="farbe"><div class="farbe__feld" style="background:#E9DECC"></div><b>Curcuma 60</b><span>Fassade, Stiegenhaus</span><small>Caparol 3D-System</small></div>
     <div class="farbe"><div class="farbe__feld" style="background:#F1ECE1"></div><b>RAL 9010</b><span>Fenster außen, Stiegenhaus</span><small>Reinweiß</small></div>
@@ -747,19 +749,18 @@ ${stoerer(F('stockschild'), 'Stockschild in Messing auf Schwarz', 1448, 1086, ''
   <p class="klein" style="margin-top:24px">Bildschirmwerte: RAL 9010 #F1ECE1 und RAL 9016 #F1F0EA nach RAL-Referenz, Curcuma 60 #E9DECC nach Caparol 3D-System. Maßgeblich sind Farbfächer und Bemusterung.</p>
   <div style="margin-top:clamp(72px,8vw,120px)">${material([
     { breit: true, src: F('fliesen'), alt: 'Fliesen im Gang mit Ornament und Bordüre', w: 1448, h: 1086, t: 'Fliesen im Gang', code: "L'argilla", p: 'Mérida, Dekor G9CA19, mit Ornament und Bordüre in Grau und Blaugrau.', nw: '' },
-    { breit: true, src: F('tuerschild'), alt: 'Türschild in Messing auf Schwarz', w: 1448, h: 1086, t: 'Beschilderung', code: 'Messing', p: 'Stock- und Türschilder in Messing auf Schwarz, passend zu Beschlägen und Bassena.', nw: '' },
+    { breit: true, src: F('tuerschild'), alt: 'Türschild in Messing auf Schwarz', w: 1448, h: 1086, t: 'Beschilderung', code: 'Messing', p: 'Geschoße, Wohnungstüren und allgemeine Räume neu beschildert, in Messing auf Schwarz. Dazu neue Postkästen.', nw: '' },
     { src: F('fenster'), alt: 'Holz-Aluminium-Fenster, innen weiß', w: 1122, h: 1402, t: 'Fenster', code: 'RAL 9016', p: 'Holz-Aluminium-Fenster mit Dreifachverglasung, innen in Verkehrsweiß.', nw: '' },
-    { src: F('gelaender'), alt: 'Gusseisengeländer mit Holzhandlauf', w: 1122, h: 1402, t: 'Geländer', code: 'Gusseisen', p: 'Das historische Gusseisengeländer wird aufgearbeitet, der Handlauf ist aus Holz.', nw: '' },
+    { src: F('gelaender'), alt: 'Gusseisengeländer mit Holzhandlauf', w: 1122, h: 1402, t: 'Geländer', code: 'Gusseisen', p: 'Die gusseisernen Geländer wurden gereinigt, die Holzhandläufe feingeschliffen und geölt.', nw: '' },
     { src: F('leuchte'), alt: 'Kugelleuchte im Hausflur', w: 1086, h: 1448, t: 'Licht', code: 'Hausflur', p: 'Große Kugelleuchten im Hausflur, warmes Licht auf Stuck und Kassetten.', nw: '' }
   ])}</div>
 </div></section>
 
 <section class="abschnitt stein" id="unterlagen"><div class="wrap">
   ${nr(6)}
-  ${kopfteil('Zum Durchblättern<br>und Mitnehmen.', 'Der Ausstattungs- und Produktkatalog der Allgemeinbereiche: das Farb- und Materialkonzept und alle dokumentierten Positionen, von der Gegensprechanlage bis zur Bestandseingangstüre.')}
-  <div class="katalog" data-rv>${[1, 2, 3, 4, 5, 6, 7].map(i => `<a href="/assets/das-wimmer-produktkatalog.pdf#page=${i}" target="_blank" rel="noopener"><img src="/assets/katalog/seite-0${i}.webp" alt="Produktkatalog, Seite ${i}" width="1400" height="1981" loading="lazy"><span>Seite ${i}</span></a>`).join('')}</div>
+  ${reihe('Zum Durchblättern<br>und Mitnehmen.', 'Die Ausstattungsbeschreibung der Allgemeinflächen: Fassade, Fenster und Tore, Stiegenhaus, Innenhof, Nebenräume und Gebäudetechnik, mit Fotos aus dem Haus.', AUSST_SEITEN, false, 'buch')}
   <div class="liste" style="margin-top:clamp(56px,6vw,88px)" data-rv>
-    <a class="liste__z" href="/assets/das-wimmer-produktkatalog.pdf" target="_blank" rel="noopener"><b>Produktkatalog</b><span>Ausstattung der Allgemeinbereiche, 7 Seiten, Stand 17.11.2026</span><em>PDF, 0,8 MB ${PF}</em></a>
+    <a class="liste__z" href="/assets/das-wimmer-ausstattung-allgemeinflaechen.pdf" target="_blank" rel="noopener"><b>Ausstattungsbeschreibung</b><span>Allgemeinflächen, 8 Seiten</span><em>PDF, 1,4 MB ${PF}</em></a>
     <button type="button" class="liste__z" data-anfrage-thema="Maßnahmen Dachgeschoss" data-titel="Maßnahmen Dachgeschoss" data-fakten="Gesetzte Maßnahmen und Vorleistungen für den Dachgeschossausbau"><b>Maßnahmen Dachgeschoss</b><span>Gesetzte Maßnahmen und Vorleistungen für den Dachgeschossausbau</span><em>Auf Anfrage ${PF}</em></button>
     <button type="button" class="liste__z" data-anfrage-thema="Kaufunterlagen" data-titel="Kaufunterlagen" data-fakten="Kaufvertragsentwurf, Wohnungseigentumsvertrag, Nutzwertgutachten, Gutachten nach § 37 WEG, Energieausweise, Hausordnung"><b>Kaufunterlagen</b><span>Kaufvertragsentwurf, Wohnungseigentumsvertrag, Nutzwertgutachten, Gutachten nach § 37 WEG, Energieausweise und Hausordnung</span><em>Auf Anfrage ${PF}</em></button>
   </div>
