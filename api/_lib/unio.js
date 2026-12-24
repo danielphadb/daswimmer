@@ -1,13 +1,13 @@
 /* UNIO-Lead-Eingang (Doku: UNIO Hilfe "API für den Lead-Eingang", Variante Landingpage).
    Vercel-Variablen:
    - UNIO_LANDINGPAGE_TOKEN  Service Token mit der Rolle "Landingpage-Leads", Format tokenId.secret
-   - UNIO_PROJEKT_ID         optional, UNIO-Projekt-ID von Das Wimmer, Standard 37 (laut Daniel 16.12.2026)
+   - UNIO_PROJEKT_ID         optional, UNIO-Projekt-ID von Das Wimmer, Standard 38 (laut Daniel 24.12.2026, vorher 37)
    - UNIO_EINHEITEN          optional, überschreibt die Tabelle EINHEITEN unten, gleiches Format als JSON
    - UNIO_API_URL            optional, Standard https://api.unio.estate/api/public/landing-page-leads
    - UNIO_PRUEFMODUS         optional, "an" schickt an den Prüf-Eingang (/check), dort wird kein Lead angelegt */
 
 const API_STANDARD = 'https://api.unio.estate/api/public/landing-page-leads';
-const PROJEKT_STANDARD = 37;
+const PROJEKT_STANDARD = 38;
 const projektId = () => Number(process.env.UNIO_PROJEKT_ID) || PROJEKT_STANDARD;
 const META_QUELLE = /^(facebook|fb|instagram|ig|meta)$/i;
 const clip = (v, n) => (v == null ? undefined : (String(v).trim().slice(0, n) || undefined));
@@ -15,19 +15,20 @@ const clip = (v, n) => (v == null ? undefined : (String(v).trim().slice(0, n) ||
 function konfiguriert() { return Boolean(process.env.UNIO_LANDINGPAGE_TOKEN && projektId()); }
 function pruefmodus() { return String(process.env.UNIO_PRUEFMODUS || '').toLowerCase() === 'an'; }
 
-/* UNIO-Objekt-IDs je Top. In UNIO gibt es pro Top zwei Einheiten: saniert (s) und unsaniert (u).
-   Fehlt eine ID, geht die Anfrage an das Projekt. */
+/* UNIO-Objekt-IDs je Top im Projekt 38 (Daniel 24.12.2026, Flächen mit dem Finder abgeglichen).
+   Seit Projekt 38 eine Einheit je Top, die Variante (saniert, unsaniert) steht in der Nachricht.
+   Möglich bleibt auch { s: ID, u: ID } für getrennte Einheiten. Fehlt eine ID, geht die Anfrage an das Projekt. */
 const EINHEITEN = {
-  '2': { s: 448, u: 447 },
-  '5': { s: 450, u: 449 },
-  '7': { s: 452, u: 451 },
-  '10': { s: 454, u: 453 },
-  '11': { s: 456, u: 455 },
-  '12': { s: 458, u: 457 },
-  '14': { s: 460, u: 459 },
-  '17': { s: 461 },
-  '24': { s: 463, u: 462 },
-  '26': { s: 465, u: 464 },
+  '2': 483,
+  '5': 484,
+  '7': 485,
+  '10': 486,
+  '11': 487,
+  '12': 488,
+  '14': 489,
+  '17': 490,
+  '24': 491,
+  '26': 492,
 };
 function einheiten() {
   try { const m = JSON.parse(process.env.UNIO_EINHEITEN || 'null'); if (m && typeof m === 'object') return m; } catch (e) { /* Tabelle im Code */ }
